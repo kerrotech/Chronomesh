@@ -1,0 +1,151 @@
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Dashboard</span>
+    </div>
+    <div class="page-title-row">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Chromebook fleet overview</p>
+      </div>
+    </div>
+    <%- include('partials/section-tabs') %>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <!-- Fleet Stats -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Fleet Summary</h2>
+      <span><%= formatNum(stats.totalDevices) %> devices</span>
+    </div>
+    <div class="vehicle-summary">
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Total Devices</span>
+        <strong class="stat-value mono"><%= formatNum(stats.totalDevices) %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Active</span>
+        <strong class="stat-value mono"><%= formatNum(stats.activeDevices) %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Assigned</span>
+        <strong class="stat-value mono"><%= formatNum(stats.assignedDevices) %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Unassigned (Active)</span>
+        <strong class="stat-value mono"><%= formatNum(stats.unassignedActive) %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Lost</span>
+        <strong class="stat-value mono"><%= formatNum(stats.lost) %></strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Stats -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Students</h2>
+    </div>
+    <div class="vehicle-summary">
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Total Students</span>
+        <strong class="stat-value mono"><%= formatNum(stats.totalStudents) %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Active Students</span>
+        <strong class="stat-value mono"><%= formatNum(stats.activeStudents) %></strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Assignments -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Recent Assignments</h2>
+      <span>Last 10</span>
+    </div>
+    <% if (recentAssignments.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Asset Tag</th>
+            <th>Student</th>
+            <th>Status</th>
+            <th>Assigned By</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentAssignments.forEach(a => { %>
+          <tr>
+            <td><%= formatDate(a.assigned_date) %></td>
+            <td><a class="subtle-link mono" href="/devices/<%= a.device_id %>"><%= a.asset_tag %></a></td>
+            <td><a class="subtle-link" href="/students/<%= a.student_pk %>"><%= a.first_name %> <%= a.last_name %></a> <span class="meta">(<%= a.sid %>)</span></td>
+            <td>
+              <% if (!a.returned_date) { %>
+                <span class="status-badge status-active">Current</span>
+              <% } else { %>
+                <span class="meta">Returned <%= formatDate(a.returned_date) %></span>
+              <% } %>
+            </td>
+            <td class="meta"><%= a.assigned_by %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+    <div class="empty"><p>No assignments yet.</p></div>
+    <% } %>
+  </section>
+
+  <!-- Recent Damage -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Recent Damage Reports</h2>
+      <span>Last 10</span>
+    </div>
+    <% if (recentDamage.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Ticket</th>
+            <th>Asset Tag</th>
+            <th>Part</th>
+            <th>Issue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentDamage.forEach(d => { %>
+          <tr>
+            <td><%= formatDate(d.damage_date) %></td>
+            <td class="mono"><% if (d.ticket_id) { %><a class="subtle-link" href="https://servicedesk.acitech.org/a/tickets/<%= d.ticket_id %>?current_tab=details" target="_blank"><%= d.ticket_id %></a><% } %></td>
+            <td>
+              <% if (d.device_pk) { %>
+                <a class="subtle-link mono" href="/devices/<%= d.device_pk %>"><%= d.asset_tag %></a>
+              <% } else { %>
+                <span class="status-badge status-damaged">Invalid Asset</span>
+              <% } %>
+            </td>
+            <td><%= d.part || '' %></td>
+            <td><%= d.issue || '' %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+    <div class="empty"><p>No damage reports yet.</p></div>
+    <% } %>
+  </section>
+
+</main>

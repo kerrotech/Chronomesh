@@ -1,0 +1,99 @@
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Tickets</span>
+    </div>
+    <div class="page-title-row">
+      <div>
+        <h1>Tickets</h1>
+        <p class="subtitle"><%= formatNum(totalCount) %> damage reports</p>
+      </div>
+    </div>
+    <%- include('../partials/section-tabs') %>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <!-- Search -->
+  <section class="panel">
+    <form action="/tickets" method="GET" class="filter-bar">
+      <label class="filter-search">
+        Search
+        <input type="text" name="search" placeholder="Ticket #, asset tag, student ID or name..." value="<%= filters.search %>">
+      </label>
+      <div class="filter-actions">
+        <button class="button btn-sm" type="submit">Search</button>
+        <% if (filters.search) { %>
+          <a class="button button-ghost btn-sm" href="/tickets">Clear</a>
+        <% } %>
+      </div>
+    </form>
+  </section>
+
+  <!-- Tickets Table -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>All Tickets</h2>
+      <span><%= formatNum(totalCount) %> results</span>
+    </div>
+    <% if (tickets.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:7rem">Date</th>
+            <th style="width:5.5rem">Ticket #</th>
+            <th>Student</th>
+            <th style="width:5.5rem">Student ID</th>
+            <th style="width:5.5rem">Asset Tag</th>
+            <th style="width:5.5rem">Part</th>
+            <th style="width:6rem">Issue</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% tickets.forEach(t => { %>
+          <tr>
+            <td><%= formatDate(t.damage_date) %></td>
+            <td class="mono">
+              <% if (t.ticket_id) { %>
+                <a class="subtle-link" href="https://servicedesk.acitech.org/a/tickets/<%= t.ticket_id %>?current_tab=details" target="_blank"><%= t.ticket_id %></a>
+              <% } %>
+            </td>
+            <td>
+              <% if (t.student_pk) { %>
+                <a class="subtle-link" href="/students/<%= t.student_pk %>"><%= t.first_name %> <%= t.last_name %></a>
+              <% } else { %>
+                <span class="meta">N/A</span>
+              <% } %>
+            </td>
+            <td class="mono">
+              <% if (t.sid) { %>
+                <a class="subtle-link" href="/students/<%= t.student_pk %>"><%= t.sid %></a>
+              <% } %>
+            </td>
+            <td>
+              <% if (t.device_pk) { %>
+                <a class="subtle-link mono" href="/devices/<%= t.device_pk %>"><%= t.asset_tag %></a>
+              <% } else { %>
+                <span class="status-badge status-damaged">Invalid Asset</span>
+              <% } %>
+            </td>
+            <td><%= t.part || '' %></td>
+            <td><%= t.issue || '' %></td>
+            <td><%= t.description || '' %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <%- include('../partials/pagination', { currentPage, totalPages, baseUrl: '/tickets', query: { search: filters.search } }) %>
+    <% } else { %>
+    <div class="empty"><p>No tickets match your search.</p></div>
+    <% } %>
+  </section>
+
+</main>

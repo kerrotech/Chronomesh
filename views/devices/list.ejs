@@ -1,0 +1,130 @@
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Devices</span>
+    </div>
+    <div class="page-title-row">
+      <div>
+        <h1>Devices</h1>
+        <p class="subtitle"><%= formatNum(totalCount) %> Chromebooks in fleet</p>
+      </div>
+    </div>
+    <%- include('../partials/section-tabs') %>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <!-- Filters -->
+  <section class="panel">
+    <form action="/devices" method="GET" class="filter-bar">
+      <label class="filter-search">
+        Search
+        <input type="text" name="search" placeholder="Asset tag, serial, student name or ID..." value="<%= filters.search %>">
+      </label>
+      <label>
+        Status
+        <select name="status">
+          <option value="">All Statuses</option>
+          <% statuses.forEach(s => { %>
+            <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>
+        Model
+        <select name="model">
+          <option value="">All Models</option>
+          <% models.forEach(m => { %>
+            <option value="<%= m %>" <%= filters.model === m ? 'selected' : '' %>><%= m %></option>
+          <% }) %>
+        </select>
+      </label>
+      <div class="filter-actions">
+        <button class="button btn-sm" type="submit">Filter</button>
+        <% if (filters.search || filters.status || filters.model) { %>
+          <a class="button button-ghost btn-sm" href="/devices">Clear</a>
+        <% } %>
+      </div>
+    </form>
+  </section>
+
+  <!-- Frequently Returned Devices -->
+  <% if (frequentDevices.length) { %>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Frequently Returned Devices</h2>
+      <span><%= frequentDevices.length %> devices</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Asset Tag</th>
+            <th>Serial Number</th>
+            <th>Model</th>
+            <th>Damage Reports</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% frequentDevices.forEach(d => { %>
+          <tr class="clickable-row" onclick="window.location='/devices/<%= d.device_pk %>'">
+            <td><a class="subtle-link mono" href="/devices/<%= d.device_pk %>"><%= d.asset_tag %></a></td>
+            <td class="mono"><%= d.serial_number %></td>
+            <td><%= d.model %></td>
+            <td><span class="status-badge status-damaged"><%= d.count %></span></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <% } %>
+
+  <!-- Device Table -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Devices</h2>
+      <span><%= formatNum(totalCount) %> results</span>
+    </div>
+    <% if (devices.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Asset Tag</th>
+            <th>Serial Number</th>
+            <th>Model</th>
+            <th>Status</th>
+            <th>Assigned To</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% devices.forEach(d => { %>
+          <tr class="clickable-row" onclick="window.location='/devices/<%= d.id %>'">
+            <td><a class="subtle-link mono" href="/devices/<%= d.id %>"><%= d.asset_tag %></a></td>
+            <td class="mono"><%= d.serial_number %></td>
+            <td><%= d.model %></td>
+            <td><span class="status-badge <%= statusClass(d.status) %>"><%= d.status %></span></td>
+            <td>
+              <% if (d.current_student_id) { %>
+                <a class="subtle-link" href="/students/<%= d.student_pk %>"><%= d.first_name %> <%= d.last_name %></a>
+                <span class="meta">(<%= d.assigned_sid %>)</span>
+              <% } else { %>
+                <span class="meta">Unassigned</span>
+              <% } %>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <%- include('../partials/pagination', { currentPage, totalPages, baseUrl: '/devices', query: { search: filters.search, status: filters.status, model: filters.model } }) %>
+    <% } else { %>
+    <div class="empty"><p>No devices match your filters.</p></div>
+    <% } %>
+  </section>
+
+</main>

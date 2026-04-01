@@ -1,0 +1,202 @@
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Students</span>
+    </div>
+    <div class="page-title-row">
+      <div>
+        <h1>Students</h1>
+        <p class="subtitle"><%= formatNum(totalCount) %> students in district</p>
+      </div>
+      <button class="button" data-toggle="import-panel">Import CSV</button>
+    </div>
+    <%- include('../partials/section-tabs') %>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <% if (typeof importResult !== 'undefined' && importResult) { %>
+    <% if (importResult.status === 'success') { %>
+      <div class="alert alert-success">
+        Imported <strong><%= importResult.imported %></strong> students<% if (parseInt(importResult.skipped)) { %>, skipped <strong><%= importResult.skipped %></strong> rows<% } %>.
+      </div>
+    <% } else { %>
+      <div class="alert alert-error">
+        Import failed: <%= importResult.msg || 'Unknown error' %>
+      </div>
+    <% } %>
+  <% } %>
+
+  <!-- CSV Import Panel -->
+  <section class="panel" id="import-panel" hidden>
+    <div class="panel-head">
+      <h2>Import Students from CSV</h2>
+    </div>
+    <div class="panel-body" style="padding: 1.25rem;">
+      <p class="meta" style="margin-bottom: 1rem;">Upload a CSV export with at minimum: <code>StudentId</code>, <code>FirstName</code>, <code>LastName</code>, <code>Grade</code>, <code>StudentEmail</code>. Existing students (by ID) will be updated.</p>
+      <form action="/students/import-csv" method="POST" enctype="multipart/form-data" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+        <input type="file" name="csv" accept=".csv" required style="flex: 1; min-width: 200px;">
+        <button type="submit" class="button">Upload &amp; Import</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="panel">
+    <form action="/students" method="GET" class="filter-bar">
+      <label class="filter-search">
+        Search
+        <input type="text" name="search" placeholder="Student name or ID..." value="<%= filters.search %>">
+      </label>
+      <label>
+        Grade
+        <select name="grade">
+          <option value="">All Grades</option>
+          <% grades.forEach(g => { %>
+            <option value="<%= g %>" <%= filters.grade === g ? 'selected' : '' %>><%= g %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>
+        Status
+        <select name="status">
+          <option value="">All Statuses</option>
+          <% statuses.forEach(s => { %>
+            <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s %></option>
+          <% }) %>
+        </select>
+      </label>
+      <div class="filter-actions">
+        <button class="button btn-sm" type="submit">Filter</button>
+        <% if (filters.search || filters.grade || filters.status) { %>
+          <a class="button button-ghost btn-sm" href="/students">Clear</a>
+        <% } %>
+      </div>
+    </form>
+  </section>
+
+  <!-- Frequent Students -->
+  <% if (frequentStudents.length) { %>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Frequent Damage Reports</h2>
+      <span><%= frequentStudents.length %> students</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Grade</th>
+            <th>Current Device</th>
+            <th>Status</th>
+            <th>Reports</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% frequentStudents.forEach(s => { %>
+          <tr class="clickable-row" onclick="window.location='/students/<%= s.student_pk %>'">
+            <td class="mono"><a class="subtle-link" href="/students/<%= s.student_pk %>"><%= s.student_id %></a></td>
+            <td><a class="subtle-link" href="/students/<%= s.student_pk %>"><strong><%= s.last_name %>, <%= s.first_name %></strong></a></td>
+            <td><%= s.grade %></td>
+            <td>
+              <% if (s.current_devices) { %>
+                <a class="subtle-link mono" href="/devices/<%= s.current_device_id %>"><%= s.current_devices %></a>
+              <% } else { %>
+                <span class="meta">None</span>
+              <% } %>
+            </td>
+            <td><span class="status-badge <%= studentStatusClass(s.status) %>"><%= s.status %></span></td>
+            <td><span class="status-badge status-damaged"><%= s.count %></span></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <% } %>
+
+  <!-- Unassigned Students (device taken via override) -->
+  <% if (unassignedStudents.length) { %>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Students w/ No Assigned Device</h2>
+      <span><%= unassignedStudents.length %> students</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Grade</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% unassignedStudents.forEach(s => { %>
+          <tr class="clickable-row" onclick="window.location='/students/<%= s.student_pk %>'">
+            <td class="mono"><a class="subtle-link" href="/students/<%= s.student_pk %>"><%= s.student_id %></a></td>
+            <td><a class="subtle-link" href="/students/<%= s.student_pk %>"><strong><%= s.last_name %>, <%= s.first_name %></strong></a></td>
+            <td><%= s.grade %></td>
+            <td><span class="status-badge <%= studentStatusClass(s.status) %>"><%= s.status %></span></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <% } %>
+
+  <!-- Student Table -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Students</h2>
+      <span><%= formatNum(totalCount) %> results</span>
+    </div>
+    <% if (students.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Grade</th>
+            <th>Current Device</th>
+            <th>Status</th>
+            <th>Reports</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% students.forEach(s => { %>
+          <tr class="clickable-row" onclick="window.location='/students/<%= s.id %>'">
+            <td class="mono"><a class="subtle-link" href="/students/<%= s.id %>"><%= s.student_id %></a></td>
+            <td><a class="subtle-link" href="/students/<%= s.id %>"><strong><%= s.last_name %>, <%= s.first_name %></strong></a></td>
+            <td><%= s.grade %></td>
+            <td>
+              <% if (s.current_devices) { %>
+                <a class="subtle-link mono" href="/devices/<%= s.current_device_id %>"><%= s.current_devices %></a>
+              <% } else { %>
+                <span class="meta">None</span>
+              <% } %>
+            </td>
+            <td><span class="status-badge <%= studentStatusClass(s.status) %>"><%= s.status %></span></td>
+            <td>
+              <span class="status-badge <%= (s.report_count > 0 && frequentStudentIds.has(s.id)) ? 'status-damaged' : 'status-active' %>"><%= s.report_count %></span>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <%- include('../partials/pagination', { currentPage, totalPages, baseUrl: '/students', query: { search: filters.search, grade: filters.grade, status: filters.status } }) %>
+    <% } else { %>
+    <div class="empty"><p>No students match your filters.</p></div>
+    <% } %>
+  </section>
+
+</main>

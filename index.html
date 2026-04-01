@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       NAVBAR
+       Sticky top bar with frosted glass effect.
+       Replace "My App" with your app name.
+       ════════════════════════════════════════ -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="/">My App</a>
+      <div class="nav-right">
+        <span class="nav-user">user@example.com</span>
+        <a class="button button-ghost btn-sm" href="/logout">Sign Out</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       PAGE HEADER
+       Use for page titles, breadcrumbs, tabs,
+       and top-level action buttons.
+       ════════════════════════════════════════ -->
+  <header class="page-header">
+    <div class="page-header-inner">
+
+      <!-- Breadcrumbs (optional) -->
+      <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>Current Page</span>
+      </div>
+
+      <!-- Title row with actions -->
+      <div class="page-title-row">
+        <div>
+          <h1>Page Title</h1>
+          <p class="subtitle">A short description of this page.</p>
+        </div>
+        <div class="page-actions">
+          <a class="button button-add" href="#"><span class="plus-icon">+</span> Add Item</a>
+        </div>
+      </div>
+
+      <!-- Tabs (optional — use in page-tabs-bar for tab+action layout) -->
+      <div class="page-tabs-bar" style="margin-top: 1rem;">
+        <div class="tabs-container">
+          <a class="tab-button active" href="#">Tab One</a>
+          <a class="tab-button" href="#">Tab Two</a>
+          <a class="tab-button" href="#">Tab Three</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════
+       MAIN CONTENT
+       Everything below the header goes here.
+       Uses CSS Grid for stacking sections.
+       ════════════════════════════════════════ -->
+  <main class="page-main">
+
+    <!-- ── PANEL: Table Example ── -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Data Table</h2>
+        <span>3 total</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Status</th>
+              <th>Value</th>
+              <th>Code</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Item Alpha</strong></td>
+              <td>Active</td>
+              <td>1,250</td>
+              <td class="mono">ABC-1234</td>
+              <td class="row-actions">
+                <a class="button button-link" href="#">Open</a>
+                <button class="button button-danger">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Item Beta</strong><div class="meta">Nickname or note</div></td>
+              <td>Pending</td>
+              <td>890</td>
+              <td class="mono">DEF-5678</td>
+              <td class="row-actions">
+                <a class="button button-link" href="#">Open</a>
+                <button class="button button-danger">Delete</button>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Item Gamma</strong></td>
+              <td>Inactive</td>
+              <td>340</td>
+              <td class="mono">GHI-9012</td>
+              <td class="row-actions">
+                <a class="button button-link" href="#">Open</a>
+                <button class="button button-danger">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── PANEL: Form Example ── -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Form Example</h2>
+      </div>
+      <div class="form-grid">
+        <label>
+          First Name
+          <input type="text" placeholder="John" />
+        </label>
+        <label>
+          Last Name
+          <input type="text" placeholder="Doe" />
+        </label>
+        <label>
+          Email
+          <input type="email" placeholder="john@example.com" />
+        </label>
+        <label>
+          Phone
+          <input type="tel" placeholder="(555) 123-4567" />
+        </label>
+        <label>
+          Category
+          <select>
+            <option>Option A</option>
+            <option>Option B</option>
+            <option>Option C</option>
+          </select>
+        </label>
+        <label>
+          Date
+          <input type="date" />
+        </label>
+        <label class="full">
+          Notes
+          <textarea rows="3" placeholder="Additional notes..."></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="button" type="submit">Save</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PANEL: Buttons Showcase ── -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Buttons</h2>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+        <a class="button" href="#">Primary</a>
+        <a class="button button-link" href="#">Link</a>
+        <a class="button button-ghost" href="#">Ghost</a>
+        <a class="button button-danger" href="#">Danger</a>
+        <a class="button button-ghost btn-sm" href="#">Small Ghost</a>
+        <a class="button button-add" href="#"><span class="plus-icon">+</span> Add Item</a>
+      </div>
+
+      <!-- Split Action Button -->
+      <div style="margin-top: 1rem;">
+        <div class="split-action">
+          <a class="button button-add split-main" href="#"><span class="plus-icon">+</span> Add Item</a>
+          <button class="button split-toggle" type="button">&#9662;</button>
+          <div class="split-menu" hidden>
+            <a class="split-menu-item" href="#">Import from CSV</a>
+            <a class="split-menu-item" href="#">Bulk Upload</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PANEL: Chips / Card Grid ── -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Chip Grid</h2>
+      </div>
+      <div class="customer-chips">
+        <a class="chip" href="#">
+          <strong>Card Title</strong>
+          <span>Secondary info line</span>
+        </a>
+        <a class="chip" href="#">
+          <strong>Card Title</strong>
+          <span>Secondary info line</span>
+        </a>
+        <a class="chip" href="#">
+          <strong>Card Title</strong>
+          <span>Secondary info line</span>
+        </a>
+        <a class="chip" href="#">
+          <strong>Card Title</strong>
+          <span>Secondary info line</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── PANEL: Summary Grid (Key-Value Cards) ── -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Summary Grid</h2>
+      </div>
+      <div class="vehicle-summary">
+        <div class="vehicle-summary-item">
+          <span class="vehicle-summary-label">Label</span>
+          <strong>Value</strong>
+        </div>
+        <div class="vehicle-summary-item">
+          <span class="vehicle-summary-label">Status</span>
+          <strong>Active</strong>
+        </div>
+        <div class="vehicle-summary-item">
+          <span class="vehicle-summary-label">Count</span>
+          <strong>42</strong>
+        </div>
+        <div class="vehicle-summary-item">
+          <span class="vehicle-summary-label">Code</span>
+          <strong class="mono">XYZ-789</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PANEL: Tabs Example ── -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Tabs & Subtabs</h2>
+      </div>
+
+      <!-- Subtabs (pill style) -->
+      <div class="subtabs-container">
+        <a class="subtab-button active" href="#">Category A</a>
+        <a class="subtab-button" href="#">Category B</a>
+        <a class="subtab-button" href="#">Category C</a>
+      </div>
+    </section>
+
+    <!-- ── Empty State ── -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Empty State</h2>
+      </div>
+      <div class="empty">
+        <p>No items yet. Add your first one to get started.</p>
+      </div>
+    </section>
+
+    <!-- ── Inline links ── -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Links & Text</h2>
+      </div>
+      <p>Regular text uses <code class="mono">--ink</code> color. <a class="subtle-link" href="#">Subtle links</a> use a soft teal underline. <span class="meta">Muted helper text uses the meta class.</span></p>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+       4-column grid footer. Replace links and
+       brand text for your project.
+       ════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">My App</div>
+        <p>Your app description goes here.<br>A short tagline about what it does.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Dashboard</a></li>
+          <li><a href="#">Page Two</a></li>
+          <li><a href="#">Page Three</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Send Feedback</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="#">Sign Out</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 My App. All rights reserved.</span>
+      <span>Built with the DrivewayDoc theme.</span>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════
+       Split-action dropdown toggle (minimal JS)
+       ════════════════════════════════════════ -->
+  <script>
+    document.querySelectorAll('.split-action').forEach((action) => {
+      const toggle = action.querySelector('.split-toggle');
+      const menu = action.querySelector('.split-menu');
+      if (!toggle || !menu) return;
+
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menu.hidden = !menu.hidden;
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!action.contains(e.target)) menu.hidden = true;
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') menu.hidden = true;
+      });
+    });
+  </script>
+
+</body>
+</html>

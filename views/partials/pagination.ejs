@@ -1,0 +1,40 @@
+<%
+  // Expects: currentPage, totalPages, baseUrl (path), query (object without page)
+  if (totalPages > 1) {
+    const q = query || {};
+    function pageUrl(p) {
+      const params = { ...q, page: p };
+      const qs = Object.entries(params)
+        .filter(([,v]) => v !== undefined && v !== null && v !== '')
+        .map(([k,v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v))
+        .join('&');
+      return baseUrl + '?' + qs;
+    }
+
+    const pages = [];
+    for (let i = 1; i <= totalPages; i++) {
+      if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
+        pages.push(i);
+      } else if (pages[pages.length - 1] !== '...') {
+        pages.push('...');
+      }
+    }
+%>
+<div class="pagination">
+  <% if (currentPage > 1) { %>
+    <a href="<%= pageUrl(currentPage - 1) %>">&laquo; Prev</a>
+  <% } %>
+  <% pages.forEach(p => { %>
+    <% if (p === '...') { %>
+      <span class="ellipsis">...</span>
+    <% } else if (p === currentPage) { %>
+      <span class="current-page"><%= p %></span>
+    <% } else { %>
+      <a href="<%= pageUrl(p) %>"><%= p %></a>
+    <% } %>
+  <% }) %>
+  <% if (currentPage < totalPages) { %>
+    <a href="<%= pageUrl(currentPage + 1) %>">Next &raquo;</a>
+  <% } %>
+</div>
+<% } %>

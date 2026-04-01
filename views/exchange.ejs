@@ -1,0 +1,385 @@
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Device Exchange</span>
+    </div>
+    <div class="page-title-row">
+      <div>
+        <h1>Device Exchange</h1>
+        <p class="subtitle">Student lookup, schedule printing &amp; charger tickets</p>
+      </div>
+    </div>
+    <%- include('partials/section-tabs') %>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <!-- Search -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Student Lookup</h2>
+    </div>
+    <div class="filter-bar">
+      <label class="filter-search">
+        Student ID
+        <input type="text" id="studentId" placeholder="Enter 5-digit Student ID..." maxlength="5" autocomplete="off">
+      </label>
+      <div class="filter-actions">
+        <button class="button btn-sm" type="button" id="searchBtn" onclick="searchStudent()">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Error -->
+  <div class="alert alert-error" id="errorMessage" hidden></div>
+
+  <!-- Device Assignment -->
+  <section class="panel" id="assignPanel" hidden>
+    <div class="panel-head">
+      <h2>Assign Device</h2>
+    </div>
+    <form id="assignForm" onsubmit="return assignDevice(event)" style="padding: 0 1rem 1rem;">
+      <div style="display:flex; gap:0.6rem; align-items:flex-end; flex-wrap:wrap;">
+        <label style="flex:1; min-width:160px;">
+          Asset Tag
+          <input type="text" id="assetTagInput" placeholder="Enter asset tag..." autocomplete="off">
+        </label>
+        <button class="button btn-sm" type="submit">Assign Device</button>
+      </div>
+      <div id="assignResult" style="margin-top:0.6rem;" hidden></div>
+    </form>
+  </section>
+
+  <!-- Student Info -->
+  <section class="panel" id="studentInfo" hidden>
+    <div class="panel-head">
+      <h2 id="studentName"></h2>
+      <div class="panel-head-actions">
+        <button class="button btn-sm" type="button" onclick="printChargerPDF('lost')">Charger Lost ($15)</button>
+        <button class="button button-ghost btn-sm" type="button" onclick="printChargerPDF('damaged')">Charger Damaged (No Fee)</button>
+        <button class="button button-ghost btn-sm" type="button" onclick="printPDF()">Print Schedule</button>
+      </div>
+    </div>
+    <div class="vehicle-summary">
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Student ID</span>
+        <strong class="mono" id="displayId"></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Grade</span>
+        <strong id="displayGrade"></strong>
+      </div>
+    </div>
+
+    <!-- Device Info (loaded via AJAX) -->
+    <div id="deviceInfoSection" style="margin-top: 1rem;" hidden>
+      <h3 style="margin-bottom: 0.6rem;">Device Information</h3>
+      <div class="vehicle-summary" id="currentDeviceSummary"></div>
+      <div style="margin-top: 0.8rem;">
+        <h4 style="margin-bottom: 0.4rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);">Assignment History</h4>
+        <div class="table-wrap">
+          <table style="min-width: 500px;">
+            <thead>
+              <tr>
+                <th>Asset Tag</th>
+                <th>Model</th>
+                <th>Assigned</th>
+                <th>Returned</th>
+                <th>Assigned By</th>
+              </tr>
+            </thead>
+            <tbody id="assignmentHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule Table -->
+    <div style="margin-top: 1rem;">
+      <h3 style="margin-bottom: 0.6rem;">Class Schedule</h3>
+      <div class="table-wrap">
+        <table style="min-width: 400px;">
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>A Block</th>
+              <th>Period</th>
+              <th>B Block</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  let studentData = null;
+  let csvData = [];
+
+  // HTML escape helper to prevent XSS
+  function esc(str) {
+    if (str == null) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  async function loadCSV() {
+    try {
+      const res = await fetch('/schedules.csv?t=' + Date.now());
+      if (res.ok) {
+        csvData = parseCSV(await res.text());
+      } else {
+        throw new Error('File not found');
+      }
+    } catch (e) {
+      try {
+        const res = await fetch('https://raw.githubusercontent.com/kerrotech/scheduleprinting/main/schedules.csv?t=' + Date.now());
+        csvData = parseCSV(await res.text());
+      } catch (e2) {
+        showError('Could not load student schedule data.');
+      }
+    }
+  }
+
+  function parseCSV(text) {
+    return text.split('\n').map(line => {
+      const values = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { values.push(current.trim()); current = ''; }
+        else { current += ch; }
+      }
+      values.push(current.trim());
+      return values;
+    });
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('errorMessage');
+    el.textContent = msg;
+    el.hidden = false;
+    document.getElementById('studentInfo').hidden = true;
+    document.getElementById('assignPanel').hidden = true;
+    document.getElementById('deviceInfoSection').hidden = true;
+  }
+
+  function searchStudent() {
+    const id = document.getElementById('studentId').value.trim();
+    document.getElementById('errorMessage').hidden = true;
+
+    if (!id) { showError('Please enter a Student ID.'); return; }
+    if (csvData.length === 0) { showError('Schedule data not loaded. Please refresh.'); return; }
+
+    const searchId = String(id);
+    let found = null;
+    for (let i = 1; i < csvData.length; i++) {
+      if (String(csvData[i][0]).trim() === searchId) {
+        found = {
+          id: csvData[i][0],
+          firstName: csvData[i][2] || '',
+          lastName: csvData[i][1] || '',
+          grade: csvData[i][3],
+          A1: csvData[i][6], A2: csvData[i][7], A3: csvData[i][8], A4: csvData[i][9],
+          B1: csvData[i][10], B2: csvData[i][11], B3: csvData[i][12], B4: csvData[i][13],
+        };
+        break;
+      }
+    }
+
+    if (!found) { showError('No student found with that ID.'); return; }
+
+    studentData = found;
+    document.getElementById('studentName').textContent = found.firstName + ' ' + found.lastName;
+    document.getElementById('displayId').textContent = found.id;
+    document.getElementById('displayGrade').textContent = 'Grade ' + found.grade;
+
+    const tbody = document.getElementById('scheduleTableBody');
+    tbody.innerHTML = '';
+    const aP = ['A1','A2','A3','A4'], bP = ['B1','B2','B3','B4'];
+    for (let i = 0; i < 4; i++) {
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><strong>' + esc(aP[i]) + '</strong></td>' +
+        '<td>' + esc(found[aP[i]] || 'No Class') + '</td>' +
+        '<td><strong>' + esc(bP[i]) + '</strong></td>' +
+        '<td>' + esc(found[bP[i]] || 'No Class') + '</td>';
+      tbody.appendChild(tr);
+    }
+
+    document.getElementById('studentInfo').hidden = false;
+    document.getElementById('assignPanel').hidden = false;
+
+    // Load device info from server
+    loadDeviceInfo(found.id);
+  }
+
+  async function loadDeviceInfo(studentId) {
+    const section = document.getElementById('deviceInfoSection');
+    const summaryDiv = document.getElementById('currentDeviceSummary');
+    const historyBody = document.getElementById('assignmentHistoryBody');
+
+    try {
+      const res = await fetch('/exchange/student-info/' + encodeURIComponent(studentId));
+      const data = await res.json();
+      if (!data.found) {
+        summaryDiv.innerHTML = '<div class="vehicle-summary-item"><span class="vehicle-summary-label">Status</span><strong style="color:var(--muted)">Student not in device database</strong></div>';
+        historyBody.innerHTML = '';
+        section.hidden = false;
+        return;
+      }
+
+      // Current device summary
+      if (data.currentDevice) {
+        const d = data.currentDevice;
+        summaryDiv.innerHTML =
+          '<div class="vehicle-summary-item"><span class="vehicle-summary-label">Current Device</span><strong class="mono">' + esc(d.asset_tag) + '</strong></div>' +
+          '<div class="vehicle-summary-item"><span class="vehicle-summary-label">Serial</span><strong class="mono">' + esc(d.serial_number) + '</strong></div>' +
+          '<div class="vehicle-summary-item"><span class="vehicle-summary-label">Model</span><strong>' + esc(d.model) + '</strong></div>' +
+          '<div class="vehicle-summary-item"><span class="vehicle-summary-label">Status</span><strong>' + esc(d.status) + '</strong></div>' +
+          '<div class="vehicle-summary-item"><span class="vehicle-summary-label">Damage Reports</span><strong>' + esc(data.damageCount) + '</strong></div>';
+      } else {
+        summaryDiv.innerHTML =
+          '<div class="vehicle-summary-item"><span class="vehicle-summary-label">Current Device</span><strong style="color:var(--muted)">None assigned</strong></div>' +
+          '<div class="vehicle-summary-item"><span class="vehicle-summary-label">Damage Reports</span><strong>' + esc(data.damageCount) + '</strong></div>';
+      }
+
+      // Assignment history
+      if (data.assignments.length) {
+        historyBody.innerHTML = data.assignments.map(function(a) {
+          return '<tr>' +
+            '<td class="mono">' + esc(a.asset_tag) + '</td>' +
+            '<td>' + esc(a.model) + '</td>' +
+            '<td>' + esc(a.assigned_date || '') + '</td>' +
+            '<td>' + (a.returned_date ? esc(a.returned_date) : '<span class="status-badge status-active">Current</span>') + '</td>' +
+            '<td>' + esc(a.assigned_by || 'System') + '</td>' +
+          '</tr>';
+        }).join('');
+      } else {
+        historyBody.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">No assignment history</td></tr>';
+      }
+
+      section.hidden = false;
+    } catch (err) {
+      section.hidden = true;
+    }
+  }
+
+  function generatePDF(chargerType) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: [226.8, 792] });
+    const margin = 18;
+    let y = margin + 10;
+    const cx = 226.8 / 2;
+
+    if (chargerType === 'lost') {
+      doc.setFontSize(22); doc.setFont(undefined, 'bold');
+      doc.text('CHARGER: $15', cx, y, { align: 'center' }); y += 20;
+    } else if (chargerType === 'damaged') {
+      doc.setFontSize(22); doc.setFont(undefined, 'bold');
+      doc.text('CHARGER - NO FEE', cx, y, { align: 'center' }); y += 20;
+    }
+
+    const now = new Date();
+    doc.setFontSize(11); doc.setFont(undefined, 'bold');
+    doc.text(now.toLocaleString('en-US', { month:'2-digit', day:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true }), cx, y, { align:'center' });
+    y += 12;
+    doc.text('----------------------------------------', cx, y, { align:'center' }); y += 15;
+
+    doc.setFontSize(16); doc.setFont(undefined, 'bold');
+    doc.text(studentData.lastName + ', ' + studentData.firstName, cx, y, { align:'center' }); y += 14;
+    doc.setFontSize(15);
+    doc.text(studentData.id, cx, y, { align:'center' }); y += 12;
+    doc.setFontSize(12);
+    doc.text('Grade ' + studentData.grade, cx, y, { align:'center' }); y += 15;
+    doc.text('----------------------------------------', cx, y, { align:'center' }); y += 15;
+
+    doc.setFontSize(13); doc.setFont(undefined, 'bold');
+    doc.text('SCHEDULE', cx, y, { align:'center' }); y += 15;
+
+    doc.setFontSize(13); doc.setFont(undefined, 'normal');
+    const aBlocks = [{p:'A1',c:studentData.A1},{p:'A2',c:studentData.A2},{p:'A3',c:studentData.A3},{p:'A4',c:studentData.A4}];
+    const bBlocks = [{p:'B1',c:studentData.B1},{p:'B2',c:studentData.B2},{p:'B3',c:studentData.B3},{p:'B4',c:studentData.B4}];
+    for (let i = 0; i < 4; i++) {
+      doc.setFont(undefined, 'bold');
+      doc.text(aBlocks[i].p + ':', margin, y);
+      doc.setFont(undefined, 'normal');
+      doc.text(aBlocks[i].c || 'No Class', margin + 22, y);
+      doc.setFont(undefined, 'bold');
+      doc.text(bBlocks[i].p + ':', cx + 10, y);
+      doc.setFont(undefined, 'normal');
+      doc.text(bBlocks[i].c || 'No Class', cx + 32, y);
+      y += 14;
+    }
+    return doc;
+  }
+
+  function printPDF() {
+    if (!studentData) return;
+    const doc = generatePDF(null);
+    const url = URL.createObjectURL(doc.output('blob'));
+    const w = window.open(url);
+    if (w) w.onload = () => setTimeout(() => w.print(), 250);
+  }
+
+  function printChargerPDF(type) {
+    if (!studentData) return;
+    const doc = generatePDF(type);
+    const url = URL.createObjectURL(doc.output('blob'));
+    const w = window.open(url);
+    if (w) w.onload = () => setTimeout(() => w.print(), 250);
+  }
+
+  async function assignDevice(e, forceOverride) {
+    if (e) e.preventDefault();
+    const assetTag = document.getElementById('assetTagInput').value.trim();
+    const resultDiv = document.getElementById('assignResult');
+    resultDiv.hidden = true;
+
+    if (!studentData) { showError('Search for a student first.'); return false; }
+    if (!assetTag) { resultDiv.innerHTML = '<div class="alert alert-error">Please enter an asset tag.</div>'; resultDiv.hidden = false; return false; }
+
+    try {
+      const res = await fetch('/exchange/assign', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ student_id: studentData.id, asset_tag: assetTag, force: !!forceOverride })
+      });
+      const data = await res.json();
+      if (data.success) {
+        resultDiv.innerHTML = '<div class="alert alert-success">' + esc(data.message) + '</div>';
+        document.getElementById('assetTagInput').value = '';
+        // Refresh device info to show updated assignment
+        if (studentData) loadDeviceInfo(studentData.id);
+      } else if (data.conflict) {
+        resultDiv.innerHTML =
+          '<div class="alert alert-error" style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">' +
+            '<span>' + esc(data.message) + '</span>' +
+            '<button class="button button-danger btn-sm" onclick="assignDevice(null, true)">Override Assignment</button>' +
+          '</div>';
+      } else {
+        resultDiv.innerHTML = '<div class="alert alert-error">' + esc(data.message) + '</div>';
+      }
+    } catch (err) {
+      resultDiv.innerHTML = '<div class="alert alert-error">Failed to assign device.</div>';
+    }
+    resultDiv.hidden = false;
+    return false;
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    loadCSV();
+    document.getElementById('studentId').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') searchStudent();
+    });
+    document.getElementById('studentId').focus();
+  });
+</script>

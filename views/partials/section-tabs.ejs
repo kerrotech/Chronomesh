@@ -1,0 +1,17 @@
+<%
+  const tabs = [
+    { id: 'dashboard', label: 'Dashboard', href: '/' },
+    { id: 'devices', label: 'Devices', href: '/devices' },
+    { id: 'students', label: 'Students', href: '/students' },
+    { id: 'tickets', label: 'Tickets', href: '/tickets' },
+    { id: 'exchange', label: 'Device Exchange', href: '/exchange' },
+    { id: 'queue', label: 'Chromebook Queue', href: '/queue' },
+  ];
+%>
+<div class="page-tabs-bar" style="margin-top: 1rem;">
+  <div class="tabs-container">
+    <% tabs.forEach(tab => { %>
+      <a class="tab-button<%= activeTab === tab.id ? ' active' : '' %>" href="<%= tab.href %>"><%= tab.label %></a>
+    <% }) %>
+  </div>
+</div>

@@ -1,0 +1,153 @@
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Admin Settings</span>
+    </div>
+    <div class="page-title-row">
+      <div>
+        <h1>Admin Settings</h1>
+        <p class="subtitle">Configure system thresholds and behavior</p>
+      </div>
+    </div>
+    <%- include('partials/section-tabs') %>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <% if (saved) { %>
+    <div class="alert alert-success">Settings saved successfully.</div>
+  <% } %>
+  <% if (synced) { %>
+    <div class="alert <%= lastSync.status === 'error' ? 'alert-error' : 'alert-success' %>">
+      FreshService Sync: <%= lastSync.message %>
+    </div>
+  <% } %>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Frequently Returned Devices</h2>
+    </div>
+    <form action="/admin" method="POST">
+      <div class="form-grid" style="padding: 1.25rem;">
+        <label>
+          Minimum unique damage reports to appear on list
+          <input type="number" name="freq_device_min" value="<%= settings.freq_device_min %>" min="1" max="50" style="max-width: 120px;">
+        </label>
+        <p class="meta">A device must have at least this many unique student damage reports to show on the Frequently Returned Devices list.</p>
+      </div>
+
+      <div class="panel-head" style="border-top: 1px solid var(--line);">
+        <h2>Frequent Student Damage Reports</h2>
+      </div>
+      <div class="form-grid" style="padding: 1.25rem;">
+        <label>
+          Minimum unique damage reports to appear on list
+          <input type="number" name="freq_student_min" value="<%= settings.freq_student_min %>" min="1" max="50" style="max-width: 120px;">
+        </label>
+        <label>
+          Only count reports within the last N days
+          <input type="number" name="freq_student_days" value="<%= settings.freq_student_days %>" min="1" max="365" style="max-width: 120px;">
+        </label>
+        <p class="meta">A student must have at least the minimum number of unique damage reports within the specified time window to show on the Frequent Damage Reports list.</p>
+      </div>
+
+      <div style="padding: 0 1.25rem 1.25rem;">
+        <button class="button" type="submit">Save Settings</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- FreshService Sync -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>FreshService Ticket Sync</h2>
+      <form action="/admin/sync" method="POST" style="margin:0;">
+        <button class="button btn-sm" type="submit">Sync Now</button>
+      </form>
+    </div>
+    <form action="/admin" method="POST">
+      <input type="hidden" name="freq_device_min" value="<%= settings.freq_device_min %>">
+      <input type="hidden" name="freq_student_min" value="<%= settings.freq_student_min %>">
+      <input type="hidden" name="freq_student_days" value="<%= settings.freq_student_days %>">
+      <input type="hidden" name="api_key" value="<%= settings.api_key || '' %>">
+      <div class="form-grid" style="padding: 1.25rem;">
+        <label class="full">
+          FreshService API Key
+          <input type="password" name="fs_api_key" value="<%= settings.fs_api_key || '' %>" placeholder="Enter FreshService API key..." style="max-width: 400px;">
+        </label>
+        <p class="meta full">Checks for new tickets with subject <strong>CB-EXCHANGE</strong> or <strong>CB-REPLACEMENT</strong> every 5 minutes. Fetches requested item custom fields (like r2.py) and creates damage records.</p>
+      </div>
+      <div style="padding: 0 1.25rem 1.25rem;">
+        <button class="button" type="submit">Save FreshService Key</button>
+      </div>
+    </form>
+    <div style="padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem;">
+      <h4 style="margin: 0 0 0.4rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);">Last Sync</h4>
+      <% if (lastSync.time) { %>
+        <p class="meta">
+          <span class="status-badge <%= lastSync.status === 'error' ? 'status-damaged' : 'status-active' %>"><%= lastSync.status %></span>
+          <strong><%= lastSync.message %></strong>
+          <br>
+          <span style="color: var(--muted);">at <%= new Date(lastSync.time).toLocaleString() %></span>
+        </p>
+      <% } else { %>
+        <p class="meta">No sync has run yet. Click "Sync Now" or wait for automatic sync.</p>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- Data Export -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Data Export</h2>
+    </div>
+    <div style="padding: 1.25rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+      <a class="button" href="/admin/export-devices">Export Devices CSV</a>
+      <a class="button button-ghost" href="/admin/export-students">Export Students CSV</a>
+    </div>
+    <div style="padding: 0 1.25rem 1.25rem;">
+      <p class="meta"><strong>Devices CSV</strong> — All devices with status, current student, and full damage history.</p>
+      <p class="meta"><strong>Students CSV</strong> — All students with device assignments and damage history.</p>
+    </div>
+  </section>
+
+  <!-- FreshService API -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>FreshService API</h2>
+    </div>
+    <form action="/admin" method="POST">
+      <input type="hidden" name="freq_device_min" value="<%= settings.freq_device_min %>">
+      <input type="hidden" name="freq_student_min" value="<%= settings.freq_student_min %>">
+      <input type="hidden" name="freq_student_days" value="<%= settings.freq_student_days %>">
+      <div class="form-grid" style="padding: 1.25rem;">
+        <label class="full">
+          API Key
+          <input type="text" name="api_key" value="<%= settings.api_key || 'changeme' %>" style="max-width: 400px;">
+        </label>
+        <p class="meta full">Used to authenticate FreshService webhook requests. Send as <code>x-api-key</code> header.</p>
+      </div>
+      <div style="padding: 0 1.25rem 1.25rem;">
+        <button class="button" type="submit">Save API Key</button>
+      </div>
+    </form>
+    <div style="padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--line); margin-top: 0.5rem; padding-top: 1rem;">
+      <h4 style="margin: 0 0 0.6rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);">API Endpoints</h4>
+      <div style="display: grid; gap: 0.4rem; font-size: 0.88rem;">
+        <p class="meta"><code>GET /api/devices/:asset_tag</code> — Look up a device by asset tag</p>
+        <p class="meta"><code>GET /api/students/:student_id</code> — Look up a student by ID</p>
+        <p class="meta"><code>GET /api/tickets</code> — List all damage tickets</p>
+        <p class="meta"><code>POST /api/tickets</code> — Create a damage record (ticket_id, student_id, asset_tag, damage_date, part, issue, description)</p>
+        <p class="meta"><code>POST /api/assign</code> — Assign device to student (student_id, asset_tag)</p>
+        <p class="meta"><code>POST /api/unassign</code> — Unassign device (asset_tag)</p>
+        <p class="meta"><code>PUT /api/devices/:asset_tag/status</code> — Update device status (Active, Pending, Lost)</p>
+        <p class="meta"><code>POST /api/exchange/confirm</code> — Confirm pending exchange (assignment_id)</p>
+        <p class="meta"><code>POST /api/exchange/reject</code> — Reject and revert exchange (assignment_id)</p>
+      </div>
+    </div>
+  </section>
+
+</main>

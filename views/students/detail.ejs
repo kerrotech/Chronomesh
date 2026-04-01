@@ -1,0 +1,197 @@
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <a href="/students">Students</a>
+      <span class="breadcrumb-sep">/</span>
+      <span><%= student.first_name %> <%= student.last_name %></span>
+    </div>
+    <div class="page-title-row">
+      <div>
+        <h1><%= student.first_name %> <%= student.last_name %></h1>
+        <p class="subtitle mono"><%= student.student_id %></p>
+      </div>
+      <div class="page-actions">
+        <button class="button" type="button" data-toggle="assign-device-panel">Assign Device</button>
+      </div>
+    </div>
+    <%- include('../partials/section-tabs') %>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <!-- Student Summary -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Student Details</h2>
+    </div>
+    <div class="vehicle-summary">
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Student ID</span>
+        <strong class="mono"><%= student.student_id %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Name</span>
+        <strong><%= student.first_name %> <%= student.last_name %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Grade</span>
+        <strong><%= student.grade %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Email</span>
+        <strong><%= student.email %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Status</span>
+        <strong><span class="status-badge <%= studentStatusClass(student.status) %>"><%= student.status %></span></strong>
+      </div>
+    </div>
+    <% if (currentDevices.length) { %>
+    <div style="margin-top: 0.8rem;">
+      <span class="vehicle-summary-label">Current Device(s):</span>
+      <div style="margin-top: 0.4rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <% currentDevices.forEach(d => { %>
+          <a class="chip" href="/devices/<%= d.id %>" style="min-width: auto;">
+            <strong class="mono"><%= d.asset_tag %></strong>
+            <span><%= d.model %></span>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+    <% } else { %>
+    <div style="margin-top: 0.8rem;">
+      <span class="meta">No device currently assigned.</span>
+    </div>
+    <% } %>
+  </section>
+
+  <!-- Assign Device Panel (hidden by default) -->
+  <section class="panel assign-panel" id="assign-device-panel" hidden>
+    <div class="panel-head">
+      <h2>Assign Device</h2>
+      <button class="button button-ghost btn-sm" type="button" data-toggle="assign-device-panel">Cancel</button>
+    </div>
+    <form action="/students/<%= student.id %>/assign-device" method="POST">
+      <div class="search-wrap">
+        <label>
+          Search Device
+          <input type="text" id="device-search" placeholder="Type asset tag or serial..." autocomplete="off" data-search-endpoint="/students/search-devices">
+        </label>
+        <div class="search-dropdown" id="device-search-results" hidden></div>
+      </div>
+      <input type="hidden" name="device_id" id="device-search-value">
+      <div id="device-search-selected" style="margin-top: 0.6rem;" hidden>
+        <div class="selected-item">
+          <span id="device-search-display"></span>
+          <button type="button" class="remove-btn" onclick="clearSearch('device-search')">&times;</button>
+        </div>
+      </div>
+      <div class="form-actions" style="margin-top: 0.8rem;">
+        <button class="button" type="submit" id="assign-device-submit" disabled>Assign</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- History Tabs -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>History</h2>
+    </div>
+    <div class="subtabs-container">
+      <a class="subtab-button active" href="#" data-tab="assignment-history">Assignment History (<%= assignments.length %>)</a>
+      <a class="subtab-button" href="#" data-tab="damage-history">Damage History (<%= damageHistory.length %>)</a>
+    </div>
+
+    <!-- Assignment History Tab -->
+    <div class="tab-content active" id="assignment-history">
+      <% if (assignments.length) { %>
+      <div class="table-wrap" style="margin-top: 0.8rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Assigned Date</th>
+              <th>Returned Date</th>
+              <th>Asset Tag</th>
+              <th>Serial</th>
+              <th>Model</th>
+              <th>Assigned By</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% assignments.forEach(a => { %>
+            <tr>
+              <td><%= formatDate(a.assigned_date) %></td>
+              <td>
+                <% if (!a.returned_date) { %>
+                  <span class="status-badge status-active">Current</span>
+                <% } else { %>
+                  <%= formatDate(a.returned_date) %>
+                <% } %>
+              </td>
+              <td><a class="subtle-link mono" href="/devices/<%= a.device_pk %>"><%= a.asset_tag %></a></td>
+              <td class="mono"><%= a.serial_number %></td>
+              <td><%= a.model %></td>
+              <td class="meta"><%= a.assigned_by %></td>
+              <td>
+                <% if (a.assigned_by !== 'System') { %>
+                  <form action="/students/<%= student.id %>/delete-assignment/<%= a.id %>" method="POST" style="display:inline" onsubmit="return confirm('Delete this assignment record?')">
+                    <button class="button button-danger btn-sm" type="submit" style="padding:0.2rem 0.5rem;font-size:0.75rem">&times;</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } else { %>
+      <div class="empty" style="margin-top: 0.8rem;"><p>No assignment history for this student.</p></div>
+      <% } %>
+    </div>
+
+    <!-- Damage History Tab -->
+    <div class="tab-content" id="damage-history">
+      <% if (damageHistory.length) { %>
+      <div class="table-wrap" style="margin-top: 0.8rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Device</th>
+              <th>Ticket</th>
+              <th>Part</th>
+              <th>Issue</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% damageHistory.forEach(d => { %>
+            <tr>
+              <td><%= formatDate(d.damage_date) %></td>
+              <td>
+                <% if (d.device_pk) { %>
+                  <a class="subtle-link mono" href="/devices/<%= d.device_pk %>"><%= d.asset_tag %></a>
+                <% } else { %>
+                  <span class="status-badge status-damaged">Invalid Asset</span>
+                <% } %>
+              </td>
+              <td class="mono"><% if (d.ticket_id) { %><a class="subtle-link" href="https://servicedesk.acitech.org/a/tickets/<%= d.ticket_id %>?current_tab=details" target="_blank"><%= d.ticket_id %></a><% } %></td>
+              <td><%= d.part || '' %></td>
+              <td><%= d.issue || '' %></td>
+              <td><%= d.description || '' %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <% } else { %>
+      <div class="empty" style="margin-top: 0.8rem;"><p>No damage history for this student.</p></div>
+      <% } %>
+    </div>
+  </section>
+
+</main>
