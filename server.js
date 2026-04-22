@@ -13,6 +13,11 @@ const db = new Database(path.join(__dirname, 'db', 'chronomesh.db'));
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
+// Schema migrations
+try { db.exec(`ALTER TABLE damage_history ADD COLUMN resolved INTEGER DEFAULT 0`); } catch {}
+try { db.exec(`ALTER TABLE students ADD COLUMN notes TEXT`); } catch {}
+try { db.exec(`ALTER TABLE damage_history ADD COLUMN freshservice_status INTEGER DEFAULT 1`); } catch {}
+
 // View engine
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -52,6 +57,27 @@ app.locals.formatNum = function(n) {
   return Number(n).toLocaleString();
 };
 
+// Global nav search — returns { students, devices }
+app.get('/search', (req, res) => {
+  const q = (req.query.q || '').trim();
+  if (q.length < 2) return res.json({ students: [], devices: [] });
+  const like = `%${q}%`;
+  const students = db.prepare(`
+    SELECT id, student_id, first_name, last_name, grade, status
+    FROM students
+    WHERE student_id LIKE ? OR first_name LIKE ? OR last_name LIKE ?
+       OR (first_name || ' ' || last_name) LIKE ?
+    LIMIT 6
+  `).all(like, like, like, like);
+  const devices = db.prepare(`
+    SELECT id, asset_tag, serial_number, model, status
+    FROM devices
+    WHERE asset_tag LIKE ? OR serial_number LIKE ?
+    LIMIT 6
+  `).all(like, like);
+  res.json({ students, devices });
+});
+
 // Routes
 app.use('/', require('./routes/dashboard'));
 app.use('/devices', require('./routes/devices'));
@@ -59,6 +85,8 @@ app.use('/students', require('./routes/students'));
 app.use('/tickets', require('./routes/tickets'));
 app.use('/exchange', require('./routes/exchange'));
 app.use('/admin', require('./routes/admin'));
+app.use('/about', require('./routes/about'));
+app.use('/auth', require('./routes/auth'));
 app.use('/api', require('./routes/api'));
 
 // 404

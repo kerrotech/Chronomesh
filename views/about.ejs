@@ -1,0 +1,320 @@
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="page-title-row">
+      <div class="page-title-with-back">
+        <a href="/" class="back-btn" title="Back to Dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </a>
+        <div>
+          <h1>About Chronomesh</h1>
+          <p class="subtitle">Application overview, integrations, and version history</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <!-- Purpose -->
+  <section class="about-section">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      What is Chronomesh?
+    </h2>
+    <p>
+      Chronomesh is a Chromebook fleet management application purpose-built for school district IT departments. It provides a centralized hub for tracking every Chromebook in your fleet — who has it, what condition it's in, and its full service history.
+    </p>
+    <p>
+      Originally developed for the <strong>Atlantic County Institute of Technology</strong>, Chronomesh manages a fleet of 2,300+ Chromebooks across grades 9-12. It replaces scattered spreadsheets and manual FreshService lookups with a single, searchable interface that keeps device assignments, damage reports, and exchange workflows in one place.
+    </p>
+    <p>
+      The app runs as a local Node.js server with a SQLite database, making it lightweight, portable, and easy to deploy — no cloud infrastructure required.
+    </p>
+  </section>
+
+  <!-- Core Functions -->
+  <section class="about-section">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Core Functions
+    </h2>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Fleet Dashboard
+        </h4>
+        <p>At-a-glance stats for your entire fleet: total devices, active/assigned/unassigned/lost counts, student totals, and tables of the 10 most recent assignments and damage reports.</p>
+      </div>
+      <div class="feature-item">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Device Management
+        </h4>
+        <p>Browse, search, and filter all devices by model (500e, 300e Gen 2/4.2/4.3), status (Active, Damaged, Lost, Deprovisioned, Pending), or keyword. Each device page shows its full assignment history and every damage record linked to it.</p>
+      </div>
+      <div class="feature-item">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Student Management
+        </h4>
+        <p>Full student directory with tabs for All, Frequently Damaged, and Unassigned students. Assign/unassign devices, view assignment history, and import students in bulk via CSV from your SIS.</p>
+      </div>
+      <div class="feature-item">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          Device Exchange Workflow
+        </h4>
+        <p>When a student needs a new Chromebook, the exchange page looks up their info, shows their current device, and lets you assign a replacement. The old device is marked as returned and the new one enters "Pending" status until FreshService confirms the swap.</p>
+      </div>
+      <div class="feature-item">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Damage Tracking &amp; Tickets
+        </h4>
+        <p>Every damage incident is recorded with the affected device, student, part, issue type, FreshService ticket ID, and date. Ticket IDs link directly to your FreshService helpdesk for full context.</p>
+      </div>
+      <div class="feature-item">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Admin &amp; Settings
+        </h4>
+        <p>Configure FreshService API key, trigger manual syncs, view last sync status, and export devices/students/assignments to CSV for reporting.</p>
+      </div>
+      <div class="feature-item">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          CSV Import
+        </h4>
+        <p>Bulk import students from CSV files exported from your Student Information System. Maps student IDs, first/last names, and grade levels automatically.</p>
+      </div>
+      <div class="feature-item">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          REST API
+        </h4>
+        <p>JSON API with API-key authentication for external integrations. Supports device/student lookup, damage record creation, status updates, and programmatic assignment management.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FreshService Integration -->
+  <section class="about-section">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      FreshService Integration
+    </h2>
+    <p>
+      Chronomesh integrates with your <strong>FreshService helpdesk</strong> to automatically pull in Chromebook-related service tickets. Here's exactly how it works:
+    </p>
+    <p>
+      <strong>Automatic Ticket Sync (every 5 minutes):</strong> On startup and then every 5 minutes, Chronomesh calls the FreshService API to fetch tickets. It filters for tickets whose subjects contain <code>CB-EXCHANGE</code> or <code>CB-REPLACEMENT</code>. For each new ticket found, it fetches the ticket's requested items (custom fields from the service catalog) to extract the student ID, asset tag, damaged part, and issue description. These are saved as damage history records in the local database.
+    </p>
+    <p>
+      <strong>Incremental Sync:</strong> The sync is incremental — it only fetches tickets newer than the last known ticket ID, so it won't re-process old tickets. It paginates through results 100 at a time and stops as soon as it hits a ticket already in the database.
+    </p>
+    <p>
+      <strong>Exchange Resolution via Ticket Notes:</strong> When a device exchange is initiated, the new device is set to "Pending" status. During each sync, Chronomesh also checks all pending exchanges by reading the FreshService ticket's conversation notes. If a note contains <code>SC: 1</code>, the exchange is confirmed — the new device becomes Active. If a note contains <code>SC: 0</code>, the exchange is rejected — the new assignment is deleted and the student's previous device is restored.
+    </p>
+    <p>
+      <strong>Manual Sync:</strong> Admins can trigger a sync manually from the <a href="/admin" class="subtle-link">Admin Settings</a> page at any time, without waiting for the 5-minute interval. The last sync result (time, status, tickets imported, exchanges resolved) is displayed there as well.
+    </p>
+  </section>
+
+  <!-- Tech Stack -->
+  <section class="about-section">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Tech Stack
+    </h2>
+    <p>
+      <strong>Server:</strong> Node.js + Express with EJS templates and express-ejs-layouts for server-side rendering. No SPA framework — pages load fast and work without JavaScript for core navigation.
+    </p>
+    <p>
+      <strong>Database:</strong> SQLite via better-sqlite3 with WAL mode. Four tables: <code>students</code>, <code>devices</code>, <code>device_assignments</code>, and <code>damage_history</code>. Plus a <code>settings</code> table for app configuration (FreshService API key, sync preferences).
+    </p>
+    <p>
+      <strong>Client:</strong> Vanilla JavaScript (~160 lines) handling search typeahead, tab switching, panel toggles, and the user menu dropdown. No build step, no bundler, no framework.
+    </p>
+    <p>
+      <strong>Styling:</strong> Single CSS file with CSS custom properties for theming. Dark mode with a blue-purple accent. System font stack for maximum compatibility.
+    </p>
+  </section>
+
+  <!-- Changelog -->
+  <section class="about-section">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="12 8 12 12 14 14"/><circle cx="12" cy="12" r="10"/></svg>
+      Changelog
+    </h2>
+
+    <div class="changelog-entry">
+      <h3>v3.1.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Chip color system: student chips now have green outline, device/asset chips have red outline, ticket/FreshService chips have blue outline with white text</li>
+        <li>Ticket and device chips site-wide now use the same pill shape as student chips for visual consistency</li>
+        <li>Student profile links renamed to Realtime, GAdmin, and Freshservice (removed "Profile" suffix) and moved below Assign Device and Edit buttons</li>
+        <li>Queue ticket chips are now clickable links (using <code>a</code> tag) styled as ticket-chip instead of nested anchor</li>
+        <li>Dashboard recent damage and recent assignments tables updated to use colored device/ticket chip pills</li>
+        <li>Tickets list updated to use colored chip pills for ticket # and asset tag columns</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v3.0.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Student and device detail headers redesigned to 3-column layout: back arrow stacked above title on left, info card centered in middle, status and actions pinned right</li>
+        <li>External profile buttons added to student detail: Realtime Profile, GAdmin Profile, and Freshservice Profile — link directly to the student's record in each system</li>
+        <li>Edit button moved to right of Assign Device in student detail actions</li>
+        <li>Student chips restyled to neutral (white text, surface background) — less blue, more readable at a glance</li>
+        <li>Asset tags and ticket numbers in ref chips are now bold (font-weight 600), student names remain normal weight</li>
+        <li>Asset tag display made consistent site-wide: device icon + space + bold tag in a ref chip bubble</li>
+        <li>Assignment sidebar in student detail: asset tags now render as accent ref chips linking to the device</li>
+        <li>Queue grade grouping fixed — SQLite TEXT grade values now parsed to integers before comparison, fixing all tickets landing in Unmatched</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v2.9.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Unified student display site-wide: every student reference now shows as a blue clickable chip — [user icon] [SID] — [First Last]</li>
+        <li>Student ID and Name columns merged into one in Students list, Tickets list, devices list, and all other tables</li>
+        <li>Student chip applied to: dashboard recent assignments, device detail assigned-to field, device detail damage cards, device detail assignment sidebar, queue cards, and tickets list</li>
+        <li>Dashboard old breadcrumb removed</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v2.8.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Breadcrumbs replaced with a back arrow button (←) to the left of every page title — takes you to the logical parent page</li>
+        <li>Device/student info grid wrapped in a subtle card (rounded, bordered background) so it reads as a distinct section rather than plain text</li>
+        <li>Ticket icon changed to a classic ticket-stub shape; ID icon changed to a single user silhouette consistent with the nav bar style</li>
+        <li>Space added between icons and their adjacent values everywhere icons appear</li>
+        <li>Damage card refs (student ID, ticket #, asset tag) now display as small chips/bubbles — accent-tinted for clickable refs</li>
+        <li>Queue resolved filter fixed with COALESCE to handle newly-added column; Unmatched column added for tickets with no student grade match</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v2.7.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Chromebook Queue redesigned as a 4-column grade board (Grade 12 → 9); only shows open/unresolved tickets</li>
+        <li>FreshService sync now checks existing tickets for closure (status &ge; 4) and marks them resolved — queue auto-clears resolved tickets on next sync</li>
+        <li>Dashboard added "Tickets Resolved" panel showing closed ticket counts for today, last 7 days, and last 30 days</li>
+        <li>Device detail: model badge moved to right side next to status badge; info grid improved</li>
+        <li>Student detail redesigned with same device-info-grid layout — ID, Email, Device, Notes fields shown in header</li>
+        <li>Student detail: Edit button added with notes section (editable)</li>
+        <li>Site-wide icons: ID badge icon next to student IDs, ticket tag icon next to ticket numbers, laptop icon next to asset tags — applied on all detail pages, queue, and dashboard tables</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v2.6.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Device detail header redesigned: asset tag and model on same row, Serial with click-to-copy button, Assigned To showing student name + ID, status badge repositioned to far-right above action buttons</li>
+        <li>All action buttons (Unassign, Assign, Edit) unified to same size and style</li>
+        <li>Damage history cards redesigned on both device and student detail pages: date bold on left, device/student ID + ticket number right-aligned on same row, issue type &mdash; part below, description last</li>
+        <li>Assignment history sidebar now shows fuzzy duration per record (days/weeks/months/years)</li>
+        <li>Increased font sizes across detail panels for better readability</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v2.5.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Chromebook Queue is now a live, fully functional ticket board showing all FreshService-synced CB-EXCHANGE and CB-REPLACEMENT tickets</li>
+        <li>Each ticket card shows student name (linked), student ID, grade, device asset tag (linked), ticket number (links to FreshService), part, and issue</li>
+        <li>Live elapsed timer per ticket updates every second — showing days/hours/minutes since the ticket was submitted</li>
+        <li>Client-side instant search filters by student name, student ID, ticket number, or asset tag with no page reload</li>
+        <li>Queue pulls up to 500 most recent tickets; run a manual sync from Admin Settings to refresh</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v2.4.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Added global search bar in the navbar center — searches both students and devices live as you type, results separated by section with icons, clicking navigates directly to that record</li>
+        <li>Condensed student and device detail pages — all key info (grade, status, email, device/serial/assigned student) now shows in the page header, removing the redundant details panel</li>
+        <li>Fixed email overflow on student detail — email wraps properly in the header meta row</li>
+        <li>Damage history redesigned from a table to readable cards — date shown larger at top, device/ticket/part/issue/description displayed on the row below for easier scanning</li>
+        <li>Unassign button moved into the page header actions on device detail pages</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v2.3.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Devices and Students list pages now have a left sidebar (~260px) showing Frequent Returns / Frequent Damage and No-Device students as compact clickable cards</li>
+        <li>Main list and filter table now occupies the remaining ~75% of the page, more prominent</li>
+        <li>Device and Student detail pages split into a two-column detail layout: damage history is the primary focus in the main column, assignment history moves to a compact right sidebar</li>
+        <li>Removed old tab switcher on detail pages — damage history always visible</li>
+        <li>Sidebar and detail layout collapse to single column on narrow screens (&lt;960px)</li>
+        <li>Sidebar sticks to viewport when scrolling on taller pages</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v2.2.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Fixed number fonts — removed monospace font-family from <code>.mono</code> class so all numbers match the body text</li>
+        <li>Expanded About page with comprehensive app summary, FreshService integration details, tech stack, and REST API documentation</li>
+        <li>About page now serves as the canonical changelog — updated with each session</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v2.1.0</h3>
+      <div class="date">April 20, 2026</div>
+      <ul>
+        <li>Added SVG icons to all navbar links for better visual clarity</li>
+        <li>Increased nav link size and weight for readability</li>
+        <li>Added clock icon next to Chronomesh logo</li>
+        <li>Added user menu with Google auth placeholder and sign-out</li>
+        <li>Added <code>font-variant-numeric: tabular-nums</code> to body</li>
+        <li>Added About page with app documentation and changelog</li>
+        <li>Added subtle hover effects on panels and cards</li>
+        <li>Added About link to navbar and footer</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v2.0.0</h3>
+      <div class="date">April 17, 2026</div>
+      <ul>
+        <li>Complete theme overhaul: blue-purple accent (#6c8cff), system fonts</li>
+        <li>Simplified navbar with inline page links (replaced section tabs)</li>
+        <li>Simplified footer to single-row layout</li>
+        <li>Remapped all status badge colors to new scheme</li>
+        <li>Removed Google Fonts dependency (DM Sans to system stack)</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v1.0.0</h3>
+      <div class="date">Initial Release</div>
+      <ul>
+        <li>Dashboard with fleet statistics and recent activity</li>
+        <li>Device and student CRUD with assignment tracking</li>
+        <li>FreshService ticket sync (auto-polls every 5 minutes)</li>
+        <li>Device exchange workflow with SC:1/SC:0 resolution</li>
+        <li>CSV import for bulk student data</li>
+        <li>Damage history and service record tracking</li>
+        <li>REST API with API-key authentication</li>
+        <li>Admin settings page with sync controls and CSV export</li>
+      </ul>
+    </div>
+  </section>
+
+</main>

@@ -1,18 +1,17 @@
 <header class="page-header">
   <div class="page-header-inner">
-    <div class="breadcrumb">
-      <a href="/">Home</a>
-      <span class="breadcrumb-sep">/</span>
-      <span>Students</span>
-    </div>
     <div class="page-title-row">
-      <div>
-        <h1>Students</h1>
-        <p class="subtitle"><%= formatNum(totalCount) %> students in district</p>
+      <div class="page-title-with-back">
+        <a href="/" class="back-btn" title="Back to Dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </a>
+        <div>
+          <h1>Students</h1>
+          <p class="subtitle"><%= formatNum(totalCount) %> students in district</p>
+        </div>
       </div>
       <button class="button" data-toggle="import-panel">Import CSV</button>
     </div>
-    <%- include('../partials/section-tabs') %>
   </div>
 </header>
 
@@ -30,7 +29,7 @@
     <% } %>
   <% } %>
 
-  <!-- CSV Import Panel -->
+  <!-- CSV Import Panel (full width when open) -->
   <section class="panel" id="import-panel" hidden>
     <div class="panel-head">
       <h2>Import Students from CSV</h2>
@@ -44,159 +43,143 @@
     </div>
   </section>
 
-  <!-- Filters -->
-  <section class="panel">
-    <form action="/students" method="GET" class="filter-bar">
-      <label class="filter-search">
-        Search
-        <input type="text" name="search" placeholder="Student name or ID..." value="<%= filters.search %>">
-      </label>
-      <label>
-        Grade
-        <select name="grade">
-          <option value="">All Grades</option>
-          <% grades.forEach(g => { %>
-            <option value="<%= g %>" <%= filters.grade === g ? 'selected' : '' %>><%= g %></option>
-          <% }) %>
-        </select>
-      </label>
-      <label>
-        Status
-        <select name="status">
-          <option value="">All Statuses</option>
-          <% statuses.forEach(s => { %>
-            <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s %></option>
-          <% }) %>
-        </select>
-      </label>
-      <div class="filter-actions">
-        <button class="button btn-sm" type="submit">Filter</button>
-        <% if (filters.search || filters.grade || filters.status) { %>
-          <a class="button button-ghost btn-sm" href="/students">Clear</a>
-        <% } %>
-      </div>
-    </form>
-  </section>
+  <div class="list-layout">
 
-  <!-- Frequent Students -->
-  <% if (frequentStudents.length) { %>
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Frequent Damage Reports</h2>
-      <span><%= frequentStudents.length %> students</span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Student ID</th>
-            <th>Name</th>
-            <th>Grade</th>
-            <th>Current Device</th>
-            <th>Status</th>
-            <th>Reports</th>
-          </tr>
-        </thead>
-        <tbody>
+    <!-- ── Left Sidebar ── -->
+    <aside class="list-sidebar">
+
+      <% if (frequentStudents.length) { %>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Frequent Damage</h2>
+          <span><%= frequentStudents.length %></span>
+        </div>
+        <div class="sidebar-list">
           <% frequentStudents.forEach(s => { %>
-          <tr class="clickable-row" onclick="window.location='/students/<%= s.student_pk %>'">
-            <td class="mono"><a class="subtle-link" href="/students/<%= s.student_pk %>"><%= s.student_id %></a></td>
-            <td><a class="subtle-link" href="/students/<%= s.student_pk %>"><strong><%= s.last_name %>, <%= s.first_name %></strong></a></td>
-            <td><%= s.grade %></td>
-            <td>
-              <% if (s.current_devices) { %>
-                <a class="subtle-link mono" href="/devices/<%= s.current_device_id %>"><%= s.current_devices %></a>
-              <% } else { %>
-                <span class="meta">None</span>
-              <% } %>
-            </td>
-            <td><span class="status-badge <%= studentStatusClass(s.status) %>"><%= s.status %></span></td>
-            <td><span class="status-badge status-damaged"><%= s.count %></span></td>
-          </tr>
+          <a class="sidebar-list-item" href="/students/<%= s.student_pk %>">
+            <div class="item-left">
+              <span class="item-label"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>&nbsp;<%= s.student_id %> &mdash; <%= s.first_name %> <%= s.last_name %></span>
+              <span class="item-sub">Grade <%= s.grade %></span>
+            </div>
+            <span class="status-badge status-damaged"><%= s.count %></span>
+          </a>
           <% }) %>
-        </tbody>
-      </table>
-    </div>
-  </section>
-  <% } %>
+        </div>
+      </section>
+      <% } %>
 
-  <!-- Unassigned Students (device taken via override) -->
-  <% if (unassignedStudents.length) { %>
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Students w/ No Assigned Device</h2>
-      <span><%= unassignedStudents.length %> students</span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Student ID</th>
-            <th>Name</th>
-            <th>Grade</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
+      <% if (unassignedStudents.length) { %>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>No Device</h2>
+          <span><%= unassignedStudents.length %></span>
+        </div>
+        <div class="sidebar-list">
           <% unassignedStudents.forEach(s => { %>
-          <tr class="clickable-row" onclick="window.location='/students/<%= s.student_pk %>'">
-            <td class="mono"><a class="subtle-link" href="/students/<%= s.student_pk %>"><%= s.student_id %></a></td>
-            <td><a class="subtle-link" href="/students/<%= s.student_pk %>"><strong><%= s.last_name %>, <%= s.first_name %></strong></a></td>
-            <td><%= s.grade %></td>
-            <td><span class="status-badge <%= studentStatusClass(s.status) %>"><%= s.status %></span></td>
-          </tr>
+          <a class="sidebar-list-item" href="/students/<%= s.student_pk %>">
+            <div class="item-left">
+              <span class="item-label"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>&nbsp;<%= s.student_id %> &mdash; <%= s.first_name %> <%= s.last_name %></span>
+              <span class="item-sub">Grade <%= s.grade %></span>
+            </div>
+            <span class="status-badge <%= studentStatusClass(s.status) %>"><%= s.status %></span>
+          </a>
           <% }) %>
-        </tbody>
-      </table>
-    </div>
-  </section>
-  <% } %>
+        </div>
+      </section>
+      <% } %>
 
-  <!-- Student Table -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Students</h2>
-      <span><%= formatNum(totalCount) %> results</span>
-    </div>
-    <% if (students.length) { %>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Student ID</th>
-            <th>Name</th>
-            <th>Grade</th>
-            <th>Current Device</th>
-            <th>Status</th>
-            <th>Reports</th>
-          </tr>
-        </thead>
-        <tbody>
-          <% students.forEach(s => { %>
-          <tr class="clickable-row" onclick="window.location='/students/<%= s.id %>'">
-            <td class="mono"><a class="subtle-link" href="/students/<%= s.id %>"><%= s.student_id %></a></td>
-            <td><a class="subtle-link" href="/students/<%= s.id %>"><strong><%= s.last_name %>, <%= s.first_name %></strong></a></td>
-            <td><%= s.grade %></td>
-            <td>
-              <% if (s.current_devices) { %>
-                <a class="subtle-link mono" href="/devices/<%= s.current_device_id %>"><%= s.current_devices %></a>
-              <% } else { %>
-                <span class="meta">None</span>
-              <% } %>
-            </td>
-            <td><span class="status-badge <%= studentStatusClass(s.status) %>"><%= s.status %></span></td>
-            <td>
-              <span class="status-badge <%= (s.report_count > 0 && frequentStudentIds.has(s.id)) ? 'status-damaged' : 'status-active' %>"><%= s.report_count %></span>
-            </td>
-          </tr>
-          <% }) %>
-        </tbody>
-      </table>
-    </div>
-    <%- include('../partials/pagination', { currentPage, totalPages, baseUrl: '/students', query: { search: filters.search, grade: filters.grade, status: filters.status } }) %>
-    <% } else { %>
-    <div class="empty"><p>No students match your filters.</p></div>
-    <% } %>
-  </section>
+      <% if (!frequentStudents.length && !unassignedStudents.length) { %>
+      <section class="panel">
+        <div class="panel-head"><h2>Frequent Flyers</h2></div>
+        <div class="empty"><p>No frequent damage reports.</p></div>
+      </section>
+      <% } %>
+
+    </aside>
+
+    <!-- ── Right Main ── -->
+    <div class="list-main">
+
+      <!-- Filters -->
+      <section class="panel">
+        <form action="/students" method="GET" class="filter-bar">
+          <label class="filter-search">
+            Search
+            <input type="text" name="search" placeholder="Student name or ID..." value="<%= filters.search %>">
+          </label>
+          <label>
+            Grade
+            <select name="grade">
+              <option value="">All Grades</option>
+              <% grades.forEach(g => { %>
+                <option value="<%= g %>" <%= filters.grade === g ? 'selected' : '' %>><%= g %></option>
+              <% }) %>
+            </select>
+          </label>
+          <label>
+            Status
+            <select name="status">
+              <option value="">All Statuses</option>
+              <% statuses.forEach(s => { %>
+                <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s %></option>
+              <% }) %>
+            </select>
+          </label>
+          <div class="filter-actions">
+            <button class="button btn-sm" type="submit">Filter</button>
+            <% if (filters.search || filters.grade || filters.status) { %>
+              <a class="button button-ghost btn-sm" href="/students">Clear</a>
+            <% } %>
+          </div>
+        </form>
+      </section>
+
+      <!-- Student Table -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Students</h2>
+          <span><%= formatNum(totalCount) %> results</span>
+        </div>
+        <% if (students.length) { %>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Grade</th>
+                <th>Current Device</th>
+                <th>Status</th>
+                <th>Reports</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% students.forEach(s => { %>
+              <tr class="clickable-row" onclick="window.location='/students/<%= s.id %>'">
+                <td><a class="student-chip" href="/students/<%= s.id %>"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>&nbsp;<%= s.student_id %> &mdash; <%= s.first_name %> <%= s.last_name %></a></td>
+                <td><%= s.grade %></td>
+                <td>
+                  <% if (s.current_devices) { %>
+                    <a class="subtle-link" href="/devices/<%= s.current_device_id %>"><%= s.current_devices %></a>
+                  <% } else { %>
+                    <span class="meta">None</span>
+                  <% } %>
+                </td>
+                <td><span class="status-badge <%= studentStatusClass(s.status) %>"><%= s.status %></span></td>
+                <td>
+                  <span class="status-badge <%= (s.report_count > 0 && frequentStudentIds.has(s.id)) ? 'status-damaged' : 'status-active' %>"><%= s.report_count %></span>
+                </td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+        <%- include('../partials/pagination', { currentPage, totalPages, baseUrl: '/students', query: { search: filters.search, grade: filters.grade, status: filters.status } }) %>
+        <% } else { %>
+        <div class="empty"><p>No students match your filters.</p></div>
+        <% } %>
+      </section>
+
+    </div><!-- /.list-main -->
+  </div><!-- /.list-layout -->
 
 </main>

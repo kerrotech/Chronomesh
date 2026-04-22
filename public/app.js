@@ -143,4 +143,111 @@
     });
   });
 
+  // ── Global Nav Search ──
+  const navInput = document.getElementById('navSearch');
+  const navDropdown = document.getElementById('navSearchDropdown');
+  let navTimer;
+
+  const studentSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>`;
+  const deviceSVG  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`;
+
+  if (navInput && navDropdown) {
+    navInput.addEventListener('input', () => {
+      clearTimeout(navTimer);
+      const q = navInput.value.trim();
+      if (q.length < 2) {
+        navDropdown.classList.remove('open');
+        navDropdown.innerHTML = '';
+        return;
+      }
+      navTimer = setTimeout(() => {
+        fetch('/search?q=' + encodeURIComponent(q))
+          .then(r => r.json())
+          .then(({ students, devices }) => {
+            let html = '';
+            if (students.length) {
+              html += `<div class="nav-search-section">${studentSVG} Students</div>`;
+              html += students.map(s =>
+                `<a class="nav-search-item" href="/students/${esc(String(s.id))}">
+                  ${studentSVG}
+                  <span class="item-name">${esc(s.first_name)} ${esc(s.last_name)}</span>
+                  <span class="item-sub">${esc(s.student_id)} &middot; Gr.${esc(String(s.grade))}</span>
+                </a>`
+              ).join('');
+            }
+            if (devices.length) {
+              html += `<div class="nav-search-section">${deviceSVG} Devices</div>`;
+              html += devices.map(d =>
+                `<a class="nav-search-item" href="/devices/${esc(String(d.id))}">
+                  ${deviceSVG}
+                  <span class="item-name">${esc(d.asset_tag)}</span>
+                  <span class="item-sub">${esc(d.model)} &middot; ${esc(d.status)}</span>
+                </a>`
+              ).join('');
+            }
+            if (!students.length && !devices.length) {
+              html = '<div class="nav-search-empty">No results found</div>';
+            }
+            navDropdown.innerHTML = html;
+            navDropdown.classList.add('open');
+          })
+          .catch(() => navDropdown.classList.remove('open'));
+      }, 220);
+    });
+
+    navInput.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        navDropdown.classList.remove('open');
+        navInput.blur();
+      }
+    });
+
+    document.addEventListener('click', e => {
+      if (!navInput.closest('.nav-center').contains(e.target)) {
+        navDropdown.classList.remove('open');
+      }
+    });
+  }
+
+  // ── User Menu Dropdown ──
+  const userToggle = document.getElementById('userMenuToggle');
+  const userDropdown = document.getElementById('userMenuDropdown');
+  if (userToggle && userDropdown) {
+    userToggle.addEventListener('click', e => {
+      e.stopPropagation();
+      userDropdown.classList.toggle('open');
+    });
+    document.addEventListener('click', e => {
+      if (!userToggle.closest('.user-menu').contains(e.target)) {
+        userDropdown.classList.remove('open');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') userDropdown.classList.remove('open');
+    });
+  }
+
+  // ── Copy to Clipboard ──
+  window.copyToClipboard = function(text) {
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+      // Show brief feedback (optional: could add toast/tooltip here)
+      console.log('Copied:', text);
+    }).catch(err => {
+      console.error('Failed to copy:', err);
+      // Fallback for older browsers
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        console.log('Copied (fallback):', text);
+      } catch (e) {
+        console.error('Fallback copy failed:', e);
+      }
+      document.body.removeChild(textarea);
+    });
+  };
+
 })();

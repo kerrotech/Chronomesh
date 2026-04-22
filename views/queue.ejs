@@ -1,27 +1,264 @@
 <header class="page-header">
   <div class="page-header-inner">
-    <div class="breadcrumb">
-      <a href="/">Home</a>
-      <span class="breadcrumb-sep">/</span>
-      <span>Chromebook Queue</span>
-    </div>
     <div class="page-title-row">
-      <div>
-        <h1>Chromebook Queue</h1>
-        <p class="subtitle">Service desk ticket integration</p>
+      <div class="page-title-with-back">
+        <a href="/" class="back-btn" title="Back to Dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </a>
+        <div>
+          <h1>Chromebook Queue</h1>
+          <p class="subtitle">Open, unresolved FreshService tickets — CB-EXCHANGE &amp; CB-REPLACEMENT</p>
+        </div>
       </div>
     </div>
-    <%- include('partials/section-tabs') %>
   </div>
 </header>
 
 <main class="page-main">
+
+  <!-- Search + Count -->
   <section class="panel">
-    <div class="panel-head">
-      <h2>Service Desk Tickets</h2>
-    </div>
-    <div class="empty">
-      <p>Coming soon &mdash; will show open service desk tickets and repair queue.</p>
+    <div class="queue-search-bar">
+      <label style="flex:1;gap:0">
+        <input type="text" id="queueSearch" placeholder="Search by student name, ID, ticket #, or asset tag..." style="width:100%">
+      </label>
+      <span class="queue-count" id="queueCount"><%= tickets.length %> open tickets</span>
     </div>
   </section>
+
+  <%
+    const gradeColumns = [[12,'Grade 12'],[11,'Grade 11'],[10,'Grade 10'],[9,'Grade 9']];
+  %>
+  <div class="queue-board">
+    <% gradeColumns.forEach(([grade, label]) => { %>
+    <div class="queue-col">
+      <div class="queue-col-header">
+        <span class="queue-col-title"><%= label %></span>
+        <span class="queue-col-count" id="colCount<%= grade %>"><%= byGrade[grade].length %></span>
+      </div>
+      <div class="queue-col-list" id="colList<%= grade %>">
+        <% if (byGrade[grade].length) { %>
+          <% byGrade[grade].forEach(t => { %>
+          <%
+            const studentName = t.first_name ? t.first_name + ' ' + t.last_name : null;
+            const searchKey   = [t.sid || '', studentName || '', String(t.ticket_id || '')].join(' ').toLowerCase();
+          %>
+          <div class="queue-card" data-search="<%= searchKey %>" data-grade="<%= grade %>">
+            <div class="queue-student">
+              <% if (t.student_pk) { %>
+                <a class="student-chip" href="/students/<%= t.student_pk %>"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>&nbsp;<%= t.sid %><% if (studentName) { %> &mdash; <%= studentName %><% } %></a>
+              <% } else if (t.sid) { %>
+                <span class="student-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>&nbsp;<%= t.sid %> &mdash; Unknown</span>
+              <% } else { %>
+                <span class="queue-unknown">Unknown Student</span>
+              <% } %>
+            </div>
+            <div class="queue-meta">
+              <% if (t.ticket_id) { %>
+                <a href="https://servicedesk.acitech.org/a/tickets/<%= t.ticket_id %>?current_tab=details" target="_blank" class="ref-chip ticket-chip">
+                  <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg>
+                  &nbsp;#<%= t.ticket_id %>
+                </a>
+                <span class="status-badge status-ticket" data-ticket-id="<%= t.ticket_id %>">Loading...</span>
+              <% } %>
+            </div>
+            <% if (t.issue || t.part) { %>
+            <div class="queue-card-issue">
+              <%= t.issue || '' %><% if (t.issue && t.part) { %> &mdash; <% } %><%= t.part || '' %>
+            </div>
+            <% } %>
+            <div class="queue-card-footer">
+              <div class="queue-timer">
+                <span class="queue-timer-dot"></span>
+                <span class="queue-timer-val" data-date="<%= t.damage_date %>">—</span>
+              </div>
+              <div class="queue-opened"><%= formatDate(t.damage_date) %></div>
+            </div>
+          </div>
+          <% }) %>
+        <% } else { %>
+          <div class="queue-col-empty" id="colEmpty<%= grade %>">No open tickets</div>
+        <% } %>
+      </div>
+    </div>
+    <% }) %>
+
+    <!-- Unmatched column -->
+    <% if (byGrade.other.length > 0) { %>
+    <div class="queue-col queue-col-other">
+      <div class="queue-col-header">
+        <span class="queue-col-title">Unmatched</span>
+        <span class="queue-col-count" id="colCountOther"><%= byGrade.other.length %></span>
+      </div>
+      <div class="queue-col-list" id="colListOther">
+        <% byGrade.other.forEach(t => { %>
+        <%
+          const studentName = t.first_name ? t.first_name + ' ' + t.last_name : null;
+          const searchKey   = [t.sid || '', studentName || '', String(t.ticket_id || '')].join(' ').toLowerCase();
+        %>
+        <div class="queue-card" data-search="<%= searchKey %>" data-grade="other">
+          <div class="queue-student">
+            <% if (t.student_pk) { %>
+              <a class="student-chip" href="/students/<%= t.student_pk %>"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>&nbsp;<%= t.sid %><% if (studentName) { %> &mdash; <%= studentName %><% } %></a>
+            <% } else if (t.sid) { %>
+              <span class="student-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>&nbsp;<%= t.sid %> &mdash; Unknown</span>
+            <% } else { %>
+              <span class="queue-unknown">Unknown Student</span>
+            <% } %>
+          </div>
+          <div class="queue-meta">
+            <% if (t.ticket_id) { %>
+              <a href="https://servicedesk.acitech.org/a/tickets/<%= t.ticket_id %>?current_tab=details" target="_blank" class="ref-chip ticket-chip">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg>
+                &nbsp;#<%= t.ticket_id %>
+              </a>
+              <span class="status-badge status-ticket" data-ticket-id="<%= t.ticket_id %>">Loading...</span>
+            <% } %>
+          </div>
+          <% if (t.issue || t.part) { %>
+          <div class="queue-card-issue">
+            <%= t.issue || '' %><% if (t.issue && t.part) { %> &mdash; <% } %><%= t.part || '' %>
+          </div>
+          <% } %>
+          <div class="queue-card-footer">
+            <div class="queue-timer">
+              <span class="queue-timer-dot"></span>
+              <span class="queue-timer-val" data-date="<%= t.damage_date %>">—</span>
+            </div>
+            <div class="queue-opened"><%= formatDate(t.damage_date) %></div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+
 </main>
+
+<script>
+(function() {
+  function formatElapsed(dateStr) {
+    const start = new Date(dateStr + 'T00:00:00');
+    const diff  = Math.max(0, Math.floor((Date.now() - start) / 1000));
+    if (diff < 3600) {
+      const m = Math.floor(diff / 60), s = diff % 60;
+      return m + 'm ' + String(s).padStart(2, '0') + 's';
+    } else if (diff < 86400) {
+      const h = Math.floor(diff / 3600), m = Math.floor((diff % 3600) / 60);
+      return h + 'h ' + String(m).padStart(2, '0') + 'm';
+    } else {
+      const d = Math.floor(diff / 86400), h = Math.floor((diff % 86400) / 3600);
+      return d + 'd ' + String(h).padStart(2, '0') + 'h';
+    }
+  }
+
+  function updateTimers() {
+    document.querySelectorAll('.queue-timer-val[data-date]').forEach(el => {
+      el.textContent = formatElapsed(el.dataset.date);
+    });
+  }
+
+  updateTimers();
+  setInterval(updateTimers, 1000);
+
+  const searchInput  = document.getElementById('queueSearch');
+  const cards        = document.querySelectorAll('.queue-card[data-search]');
+  const totalCountEl = document.getElementById('queueCount');
+
+  const gradeMeta = [12, 11, 10, 9].map(g => ({
+    g,
+    count: document.getElementById('colCount' + g),
+    empty: document.getElementById('colEmpty' + g),
+  }));
+  const otherCountEl = document.getElementById('colCountOther');
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const gradeCounts = { 12: 0, 11: 0, 10: 0, 9: 0, other: 0 };
+      let total = 0;
+      cards.forEach(card => {
+        const match = !q || card.dataset.search.includes(q);
+        card.hidden = !match;
+        if (match) {
+          total++;
+          const g = card.dataset.grade === 'other' ? 'other' : parseInt(card.dataset.grade);
+          if (gradeCounts[g] !== undefined) gradeCounts[g]++;
+        }
+      });
+      if (totalCountEl) totalCountEl.textContent = total + ' open ticket' + (total !== 1 ? 's' : '');
+      gradeMeta.forEach(({ g, count, empty }) => {
+        if (count) count.textContent = gradeCounts[g];
+        if (empty) empty.hidden = gradeCounts[g] > 0;
+      });
+      if (otherCountEl) otherCountEl.textContent = gradeCounts.other;
+    });
+  }
+})();
+
+// Fetch FreshService ticket statuses
+(function() {
+  const ticketBadges = document.querySelectorAll('.status-ticket[data-ticket-id]');
+  const ticketIds = Array.from(ticketBadges).map(b => b.dataset.ticketId);
+
+  if (ticketIds.length === 0) return;
+
+  // Fetch all ticket statuses
+  const statusMap = {};
+  const statusLabels = {
+    1: 'Open',
+    2: 'Pending',
+    3: 'On Hold',
+    4: 'Resolved',
+    5: 'Closed'
+  };
+
+  // Try to fetch from local cache first, then from API
+  const cacheKey = 'fs-ticket-statuses';
+  const cached = localStorage.getItem(cacheKey);
+  const now = Date.now();
+
+  if (cached) {
+    try {
+      const { data, timestamp } = JSON.parse(cached);
+      // Cache for 5 minutes
+      if (now - timestamp < 5 * 60 * 1000) {
+        Object.assign(statusMap, data);
+        updateBadges(statusMap);
+        return;
+      }
+    } catch (e) {}
+  }
+
+  // Fetch from API endpoint (we'll create this in dashboard.js)
+  fetch('/api/freshservice-statuses?tickets=' + ticketIds.join(','))
+    .then(r => r.json())
+    .then(data => {
+      Object.assign(statusMap, data);
+      localStorage.setItem(cacheKey, JSON.stringify({ data: statusMap, timestamp: now }));
+      updateBadges(statusMap);
+    })
+    .catch(err => {
+      console.error('Failed to fetch ticket statuses:', err);
+      // Show default "Open" status as fallback
+      ticketIds.forEach(id => statusMap[id] = 'Open');
+      updateBadges(statusMap);
+    });
+
+  function updateBadges(statuses) {
+    ticketBadges.forEach(badge => {
+      const ticketId = badge.dataset.ticketId;
+      const status = statuses[ticketId] || 'Unknown';
+      badge.textContent = status;
+
+      // Add color coding
+      badge.classList.remove('status-ticket-open', 'status-ticket-pending', 'status-ticket-onhold', 'status-ticket-resolved', 'status-ticket-closed');
+      if (status === 'Open') badge.classList.add('status-ticket-open');
+      else if (status === 'Pending') badge.classList.add('status-ticket-pending');
+      else if (status === 'On Hold') badge.classList.add('status-ticket-onhold');
+      else if (status === 'Resolved' || status === 'Closed') badge.classList.add('status-ticket-resolved');
+    });
+  }
+})();
+</script>

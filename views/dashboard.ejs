@@ -1,17 +1,11 @@
 <header class="page-header">
   <div class="page-header-inner">
-    <div class="breadcrumb">
-      <a href="/">Home</a>
-      <span class="breadcrumb-sep">/</span>
-      <span>Dashboard</span>
-    </div>
     <div class="page-title-row">
       <div>
         <h1>Dashboard</h1>
         <p class="subtitle">Chromebook fleet overview</p>
       </div>
     </div>
-    <%- include('partials/section-tabs') %>
   </div>
 </header>
 
@@ -64,6 +58,28 @@
     </div>
   </section>
 
+  <!-- Closed Ticket Stats -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Tickets Resolved</h2>
+      <span>FreshService closed/resolved tickets</span>
+    </div>
+    <div class="vehicle-summary">
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Today</span>
+        <strong class="stat-value mono"><%= formatNum(closedToday) %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Last 7 Days</span>
+        <strong class="stat-value mono"><%= formatNum(closedWeek) %></strong>
+      </div>
+      <div class="vehicle-summary-item">
+        <span class="vehicle-summary-label">Last 30 Days</span>
+        <strong class="stat-value mono"><%= formatNum(closedMonth) %></strong>
+      </div>
+    </div>
+  </section>
+
   <!-- Recent Assignments -->
   <section class="panel">
     <div class="panel-head">
@@ -86,8 +102,8 @@
           <% recentAssignments.forEach(a => { %>
           <tr>
             <td><%= formatDate(a.assigned_date) %></td>
-            <td><a class="subtle-link mono" href="/devices/<%= a.device_id %>"><%= a.asset_tag %></a></td>
-            <td><a class="subtle-link" href="/students/<%= a.student_pk %>"><%= a.first_name %> <%= a.last_name %></a> <span class="meta">(<%= a.sid %>)</span></td>
+            <td><a class="ref-chip device-chip" href="/devices/<%= a.device_id %>"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= a.asset_tag %></a></td>
+            <td><a class="student-chip" href="/students/<%= a.student_pk %>"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>&nbsp;<%= a.sid %> &mdash; <%= a.first_name %> <%= a.last_name %></a></td>
             <td>
               <% if (!a.returned_date) { %>
                 <span class="status-badge status-active">Current</span>
@@ -128,10 +144,10 @@
           <% recentDamage.forEach(d => { %>
           <tr>
             <td><%= formatDate(d.damage_date) %></td>
-            <td class="mono"><% if (d.ticket_id) { %><a class="subtle-link" href="https://servicedesk.acitech.org/a/tickets/<%= d.ticket_id %>?current_tab=details" target="_blank"><%= d.ticket_id %></a><% } %></td>
+            <td class="mono"><% if (d.ticket_id) { %><a class="ref-chip ticket-chip" href="https://servicedesk.acitech.org/a/tickets/<%= d.ticket_id %>?current_tab=details" target="_blank"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg> &nbsp;#<%= d.ticket_id %></a><% } %></td>
             <td>
               <% if (d.device_pk) { %>
-                <a class="subtle-link mono" href="/devices/<%= d.device_pk %>"><%= d.asset_tag %></a>
+                <a class="ref-chip device-chip" href="/devices/<%= d.device_pk %>"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= d.asset_tag %></a>
               <% } else { %>
                 <span class="status-badge status-damaged">Invalid Asset</span>
               <% } %>

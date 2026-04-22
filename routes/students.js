@@ -166,6 +166,44 @@ router.get('/:id', (req, res) => {
     ORDER BY dh.damage_date DESC
   `).all(req.params.id);
 
+  // Check if student is a repeat offender (configured threshold)
+  const freqStudentMin = parseInt(db.prepare("SELECT value FROM settings WHERE key = 'freq_student_min'").get()?.value) || 2;
+  const damageCount = damageHistory.length;
+  const isRepeatOffender = damageCount >= freqStudentMin;
+
+  // Create damage-only history with time since last damage
+  const mergedHistory = [];
+  for (let i = 0; i < damageHistory.length; i++) {
+    const current = damageHistory[i];
+    let timeSinceLast = null;
+
+    if (i > 0) {
+      const prev = damageHistory[i - 1];
+      const currDate = new Date(current.damage_date);
+      const prevDate = new Date(prev.damage_date);
+      const diffMs = prevDate.getTime() - currDate.getTime();
+      const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
+
+      if (diffDays > 0) {
+        if (diffDays > 365) {
+          timeSinceLast = Math.round(diffDays / 365) + ' yr';
+        } else if (diffDays > 30) {
+          timeSinceLast = Math.round(diffDays / 30) + ' mo';
+        } else if (diffDays > 7) {
+          timeSinceLast = Math.round(diffDays / 7) + ' wks';
+        } else {
+          timeSinceLast = diffDays + (diffDays === 1 ? ' day' : ' days');
+        }
+      }
+    }
+
+    mergedHistory.push({
+      type: 'damage',
+      timeSinceLast,
+      ...current
+    });
+  }
+
   res.render('students/detail', {
     title: `${student.first_name} ${student.last_name}`,
     activeTab: 'students',
@@ -173,8 +211,18 @@ router.get('/:id', (req, res) => {
     currentDevices,
     assignments,
     damageHistory,
+    mergedHistory,
+    isRepeatOffender,
     studentStatusClass,
   });
+});
+
+// POST /students/:id/edit
+router.post('/:id/edit', (req, res) => {
+  const db = req.app.locals.db;
+  const { notes } = req.body;
+  db.prepare('UPDATE students SET notes = ? WHERE id = ?').run(notes || null, req.params.id);
+  res.redirect(`/students/${req.params.id}`);
 });
 
 // POST /students/:id/assign-device

@@ -1,197 +1,243 @@
-<header class="page-header">
-  <div class="page-header-inner">
-    <div class="breadcrumb">
-      <a href="/">Home</a>
-      <span class="breadcrumb-sep">/</span>
-      <a href="/students">Students</a>
-      <span class="breadcrumb-sep">/</span>
-      <span><%= student.first_name %> <%= student.last_name %></span>
-    </div>
-    <div class="page-title-row">
-      <div>
-        <h1><%= student.first_name %> <%= student.last_name %></h1>
-        <p class="subtitle mono"><%= student.student_id %></p>
-      </div>
-      <div class="page-actions">
-        <button class="button" type="button" data-toggle="assign-device-panel">Assign Device</button>
-      </div>
-    </div>
-    <%- include('../partials/section-tabs') %>
-  </div>
-</header>
-
 <main class="page-main">
-
-  <!-- Student Summary -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>Student Details</h2>
-    </div>
-    <div class="vehicle-summary">
-      <div class="vehicle-summary-item">
-        <span class="vehicle-summary-label">Student ID</span>
-        <strong class="mono"><%= student.student_id %></strong>
-      </div>
-      <div class="vehicle-summary-item">
-        <span class="vehicle-summary-label">Name</span>
-        <strong><%= student.first_name %> <%= student.last_name %></strong>
-      </div>
-      <div class="vehicle-summary-item">
-        <span class="vehicle-summary-label">Grade</span>
-        <strong><%= student.grade %></strong>
-      </div>
-      <div class="vehicle-summary-item">
-        <span class="vehicle-summary-label">Email</span>
-        <strong><%= student.email %></strong>
-      </div>
-      <div class="vehicle-summary-item">
-        <span class="vehicle-summary-label">Status</span>
-        <strong><span class="status-badge <%= studentStatusClass(student.status) %>"><%= student.status %></span></strong>
-      </div>
-    </div>
-    <% if (currentDevices.length) { %>
-    <div style="margin-top: 0.8rem;">
-      <span class="vehicle-summary-label">Current Device(s):</span>
-      <div style="margin-top: 0.4rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-        <% currentDevices.forEach(d => { %>
-          <a class="chip" href="/devices/<%= d.id %>" style="min-width: auto;">
-            <strong class="mono"><%= d.asset_tag %></strong>
-            <span><%= d.model %></span>
+  <div class="list-layout">
+    <!-- ── Left Sidebar: Student Info ── -->
+    <aside class="student-info-sidebar">
+      <section class="panel">
+        <!-- Back button + Student name -->
+        <div class="student-info-header">
+          <a href="/students" class="back-btn" title="Back to Students">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </a>
-        <% }) %>
-      </div>
-    </div>
-    <% } else { %>
-    <div style="margin-top: 0.8rem;">
-      <span class="meta">No device currently assigned.</span>
-    </div>
-    <% } %>
-  </section>
-
-  <!-- Assign Device Panel (hidden by default) -->
-  <section class="panel assign-panel" id="assign-device-panel" hidden>
-    <div class="panel-head">
-      <h2>Assign Device</h2>
-      <button class="button button-ghost btn-sm" type="button" data-toggle="assign-device-panel">Cancel</button>
-    </div>
-    <form action="/students/<%= student.id %>/assign-device" method="POST">
-      <div class="search-wrap">
-        <label>
-          Search Device
-          <input type="text" id="device-search" placeholder="Type asset tag or serial..." autocomplete="off" data-search-endpoint="/students/search-devices">
-        </label>
-        <div class="search-dropdown" id="device-search-results" hidden></div>
-      </div>
-      <input type="hidden" name="device_id" id="device-search-value">
-      <div id="device-search-selected" style="margin-top: 0.6rem;" hidden>
-        <div class="selected-item">
-          <span id="device-search-display"></span>
-          <button type="button" class="remove-btn" onclick="clearSearch('device-search')">&times;</button>
+          <h2><%= student.first_name %> <%= student.last_name %></h2>
         </div>
-      </div>
-      <div class="form-actions" style="margin-top: 0.8rem;">
-        <button class="button" type="submit" id="assign-device-submit" disabled>Assign</button>
-      </div>
-    </form>
-  </section>
 
-  <!-- History Tabs -->
-  <section class="panel">
-    <div class="panel-head">
-      <h2>History</h2>
-    </div>
-    <div class="subtabs-container">
-      <a class="subtab-button active" href="#" data-tab="assignment-history">Assignment History (<%= assignments.length %>)</a>
-      <a class="subtab-button" href="#" data-tab="damage-history">Damage History (<%= damageHistory.length %>)</a>
-    </div>
+        <!-- Status and Repeat badges -->
+        <div class="student-info-status">
+          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+            <span class="status-badge <%= studentStatusClass(student.status) %>"><%= student.status %></span>
+            <% if (isRepeatOffender) { %>
+            <span class="status-badge status-repeat-offender">Repeat</span>
+            <% } %>
+          </div>
+        </div>
 
-    <!-- Assignment History Tab -->
-    <div class="tab-content active" id="assignment-history">
-      <% if (assignments.length) { %>
-      <div class="table-wrap" style="margin-top: 0.8rem;">
-        <table>
-          <thead>
-            <tr>
-              <th>Assigned Date</th>
-              <th>Returned Date</th>
-              <th>Asset Tag</th>
-              <th>Serial</th>
-              <th>Model</th>
-              <th>Assigned By</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <% assignments.forEach(a => { %>
-            <tr>
-              <td><%= formatDate(a.assigned_date) %></td>
-              <td>
-                <% if (!a.returned_date) { %>
-                  <span class="status-badge status-active">Current</span>
-                <% } else { %>
-                  <%= formatDate(a.returned_date) %>
-                <% } %>
-              </td>
-              <td><a class="subtle-link mono" href="/devices/<%= a.device_pk %>"><%= a.asset_tag %></a></td>
-              <td class="mono"><%= a.serial_number %></td>
-              <td><%= a.model %></td>
-              <td class="meta"><%= a.assigned_by %></td>
-              <td>
-                <% if (a.assigned_by !== 'System') { %>
-                  <form action="/students/<%= student.id %>/delete-assignment/<%= a.id %>" method="POST" style="display:inline" onsubmit="return confirm('Delete this assignment record?')">
-                    <button class="button button-danger btn-sm" type="submit" style="padding:0.2rem 0.5rem;font-size:0.75rem">&times;</button>
-                  </form>
-                <% } %>
-              </td>
-            </tr>
-            <% }) %>
-          </tbody>
-        </table>
-      </div>
-      <% } else { %>
-      <div class="empty" style="margin-top: 0.8rem;"><p>No assignment history for this student.</p></div>
-      <% } %>
-    </div>
+        <!-- Profile buttons (under name) -->
+        <div class="student-info-profile-buttons">
+          <a class="button button-ghost-grey btn-sm" href="https://secure.realtimesis.com/student/student_data/studentpersonal.cfm?StudentId=<%= student.student_id %>&mode=" target="_blank">Realtime</a>
+          <a class="button button-ghost-grey btn-sm" href="https://admin.google.com/ac/search?query=<%= encodeURIComponent(student.email) %>&tab=ALL" target="_blank">GAdmin</a>
+          <a class="button button-ghost-grey btn-sm" href="https://servicedesk.acitech.org/search/tickets?term=<%= student.student_id %>" target="_blank">Freshservice</a>
+        </div>
 
-    <!-- Damage History Tab -->
-    <div class="tab-content" id="damage-history">
-      <% if (damageHistory.length) { %>
-      <div class="table-wrap" style="margin-top: 0.8rem;">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Device</th>
-              <th>Ticket</th>
-              <th>Part</th>
-              <th>Issue</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <% damageHistory.forEach(d => { %>
-            <tr>
-              <td><%= formatDate(d.damage_date) %></td>
-              <td>
-                <% if (d.device_pk) { %>
-                  <a class="subtle-link mono" href="/devices/<%= d.device_pk %>"><%= d.asset_tag %></a>
-                <% } else { %>
-                  <span class="status-badge status-damaged">Invalid Asset</span>
-                <% } %>
-              </td>
-              <td class="mono"><% if (d.ticket_id) { %><a class="subtle-link" href="https://servicedesk.acitech.org/a/tickets/<%= d.ticket_id %>?current_tab=details" target="_blank"><%= d.ticket_id %></a><% } %></td>
-              <td><%= d.part || '' %></td>
-              <td><%= d.issue || '' %></td>
-              <td><%= d.description || '' %></td>
-            </tr>
-            <% }) %>
-          </tbody>
-        </table>
-      </div>
-      <% } else { %>
-      <div class="empty" style="margin-top: 0.8rem;"><p>No damage history for this student.</p></div>
-      <% } %>
-    </div>
-  </section>
+        <!-- Student info: ID, Grade, Email, Device, Notes -->
+        <div class="student-info-details">
+          <div class="student-information-label">Student Information</div>
 
+          <!-- ID -->
+          <div class="info-row">
+            <span class="info-label">ID</span>
+            <div class="info-value-with-copy">
+              <span class="ref-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> &nbsp;<%= student.student_id %></span>
+              <button class="copy-btn" title="Copy ID" onclick="window.copyToClipboard('<%= student.student_id %>'); return false;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Grade -->
+          <div class="info-row">
+            <span class="info-label">Grade</span>
+            <div class="info-value">
+              <span><%= student.grade %></span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <div class="info-value-with-copy" style="word-break:break-all">
+              <span><%= student.email %></span>
+              <button class="copy-btn" title="Copy Email" onclick="window.copyToClipboard('<%= student.email %>'); return false;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Device -->
+          <div class="info-row">
+            <span class="info-label">Device</span>
+            <div class="info-value-with-copy">
+              <% if (currentDevices.length) { %>
+                <% currentDevices.forEach((d, i) => { %>
+                <div class="device-copy-row">
+                  <a href="/devices/<%= d.id %>" class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= d.asset_tag %></a>
+                  <button class="copy-btn" title="Copy Asset Tag" onclick="window.copyToClipboard('<%= d.asset_tag %>'); return false;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                </div>
+                <% }) %>
+              <% } else { %>
+                <span style="color:var(--danger);font-size:0.85rem">No device assigned</span>
+              <% } %>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <% if (student.notes) { %>
+          <div class="info-row">
+            <span class="info-label">Notes</span>
+            <div class="info-value" style="font-style:italic">
+              <span><%= student.notes %></span>
+            </div>
+          </div>
+          <% } %>
+        </div>
+
+        <!-- Action buttons (at bottom) -->
+        <div class="student-info-action-buttons">
+          <button class="button" type="button" data-toggle="assign-device-panel">Assign Device</button>
+          <button class="button button-ghost" type="button" data-toggle="edit-student-panel">Edit</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ── Main Content: Detail Layout with right sidebar ── -->
+    <div class="detail-layout">
+      <div class="detail-main">
+
+      <!-- Edit Student Panel (hidden by default) -->
+      <section class="panel" id="edit-student-panel" hidden>
+        <div class="panel-head">
+          <h2>Edit Student</h2>
+          <button class="button button-ghost btn-sm" type="button" data-toggle="edit-student-panel">Cancel</button>
+        </div>
+        <form action="/students/<%= student.id %>/edit" method="POST">
+          <div class="form-grid">
+            <label class="full">
+              Notes
+              <textarea name="notes" rows="3" placeholder="Student notes..."><%= student.notes || '' %></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="button" type="submit">Save Changes</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Assign Device Panel (hidden by default) -->
+      <section class="panel assign-panel" id="assign-device-panel" hidden>
+        <div class="panel-head">
+          <h2>Assign Device</h2>
+          <button class="button button-ghost btn-sm" type="button" data-toggle="assign-device-panel">Cancel</button>
+        </div>
+        <form action="/students/<%= student.id %>/assign-device" method="POST">
+          <div class="search-wrap">
+            <label>
+              Search Device
+              <input type="text" id="device-search" placeholder="Type asset tag or serial..." autocomplete="off" data-search-endpoint="/students/search-devices">
+            </label>
+            <div class="search-dropdown" id="device-search-results" hidden></div>
+          </div>
+          <input type="hidden" name="device_id" id="device-search-value">
+          <div id="device-search-selected" style="margin-top: 0.6rem;" hidden>
+            <div class="selected-item">
+              <span id="device-search-display"></span>
+              <button type="button" class="remove-btn" onclick="clearSearch('device-search')">&times;</button>
+            </div>
+          </div>
+          <div class="form-actions" style="margin-top: 0.8rem;">
+            <button class="button" type="submit" id="assign-device-submit" disabled>Assign</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Combined History: Assignments + Damages -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>History</h2>
+          <span><%= mergedHistory.length %> records</span>
+        </div>
+        <% if (mergedHistory.length) { %>
+        <div class="history-list">
+          <% mergedHistory.forEach(item => { %>
+            <% if (item.type === 'damage') { %>
+              <%
+                const dmgDate = formatDate(item.damage_date);
+                // Find assignment that was active during damage
+                let activeAssignment = null;
+                if (item.device_pk) {
+                  for (const a of assignments) {
+                    const assignedDate = new Date(a.assigned_date === 'Unknown' ? '2000-01-01' : a.assigned_date);
+                    const returnedDate = a.returned_date ? new Date(a.returned_date) : null;
+                    const damageDate = new Date(item.damage_date);
+                    if (damageDate >= assignedDate && (!returnedDate || damageDate <= returnedDate)) {
+                      activeAssignment = a;
+                      break;
+                    }
+                  }
+                }
+              %>
+              <div class="history-item history-damage">
+                <div class="history-date-col">
+                  <span class="history-date"><%= dmgDate %></span>
+                </div>
+                <div class="history-middle-col">
+                  <span class="history-type-badge">Damage Report</span>
+                  <% if (activeAssignment) { %>
+                    <span class="history-duration"><%= formatDate(activeAssignment.assigned_date) %> → <%= activeAssignment.returned_date ? formatDate(activeAssignment.returned_date) : 'Current' %></span>
+                  <% } %>
+                </div>
+                <div class="history-device-col">
+                  <% if (item.device_pk) { %>
+                    <a href="/devices/<%= item.device_pk %>" class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= item.asset_tag %></a>
+                  <% } else if (item.asset_tag_raw) { %>
+                    <span class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= item.asset_tag_raw %></span>
+                  <% } %>
+                </div>
+                <div class="history-ticket-col">
+                  <% if (item.ticket_id) { %>
+                    <a href="https://servicedesk.acitech.org/a/tickets/<%= item.ticket_id %>?current_tab=details" target="_blank" class="ref-chip ticket-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg> &nbsp;#<%= item.ticket_id %></a>
+                  <% } %>
+                </div>
+              </div>
+            <% } else { %>
+              <%
+                const asgStart = item.assigned_date === 'Unknown' ? 'Unknown' : formatDate(item.assigned_date);
+                const asgEnd = item.returned_date ? formatDate(item.returned_date) : 'Current';
+                const isActive = !item.returned_date;
+              %>
+              <div class="history-item history-assignment">
+                <div class="history-date-col">
+                  <span class="history-date"><%= asgStart %></span>
+                </div>
+                <div class="history-middle-col">
+                  <span class="history-type-badge">Assignment</span>
+                  <span class="history-duration"><%= asgStart %> → <%= asgEnd %></span>
+                </div>
+                <div class="history-device-col">
+                  <a href="/devices/<%= item.device_pk %>" class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= item.asset_tag %> (<%= item.model %>)</a>
+                </div>
+                <div class="history-ticket-col">
+                  <% if (isActive) { %>
+                    <span class="status-badge status-active">Active</span>
+                  <% } else { %>
+                    <span class="status-badge status-completed">Returned</span>
+                  <% } %>
+                </div>
+              </div>
+            <% } %>
+          <% }) %>
+        </div>
+        <% } else { %>
+        <div class="empty"><p>No history for this student.</p></div>
+        <% } %>
+      </section>
+
+    </div><!-- /.detail-main -->
+
+    <!-- ── Right Sidebar: (currently empty) ── -->
+    <aside class="detail-sidebar">
+    </aside>
+
+    </div><!-- /.detail-layout -->
+  </div><!-- /.list-layout -->
 </main>

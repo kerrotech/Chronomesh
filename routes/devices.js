@@ -125,7 +125,7 @@ router.get('/:id', (req, res) => {
   `).all(req.params.id);
 
   const damageHistory = db.prepare(`
-    SELECT dh.*, s.student_id as sid, s.id as student_pk
+    SELECT dh.*, s.student_id as sid, s.id as student_pk, s.first_name, s.last_name
     FROM damage_history dh
     LEFT JOIN students s ON dh.student_id = s.id
     WHERE dh.device_id = ?
