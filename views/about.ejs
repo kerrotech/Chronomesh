@@ -150,6 +150,28 @@
     </h2>
 
     <div class="changelog-entry">
+      <h3>v3.2.1</h3>
+      <div class="date">April 22, 2026</div>
+      <ul>
+        <li>Student damage history log now spans the full width of the detail panel for better visibility</li>
+        <li>FreshService ticket status (Open, Pending, On Hold, Resolved, Closed) now displays in damage history items as a status badge</li>
+        <li>Added resolved status indicator in damage history for tickets marked as resolved</li>
+        <li>History items now use a 5-column layout on desktop (date | info | device | freshservice status | ticket) for enhanced information density</li>
+        <li>Responsive: history layout collapses to 4 columns on screens under 960px width</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
+      <h3>v3.2.0</h3>
+      <div class="date">April 22, 2026</div>
+      <ul>
+        <li>Queue filtering optimized: database query now filters by FreshService status (1=Open, 2=Pending) to eliminate timeout issues from parallel API requests</li>
+        <li>Added freshservice_status column migration to damage_history table to track actual FreshService ticket status</li>
+        <li>Resolved flag now tracks ticket resolution status independently from FreshService sync</li>
+      </ul>
+    </div>
+
+    <div class="changelog-entry">
       <h3>v3.1.0</h3>
       <div class="date">April 20, 2026</div>
       <ul>

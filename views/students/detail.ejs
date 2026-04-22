@@ -193,6 +193,25 @@
                     <span class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= item.asset_tag_raw %></span>
                   <% } %>
                 </div>
+                <div class="history-fs-col">
+                  <%
+                    const fsStatusMap = {1: 'Open', 2: 'Pending', 3: 'On Hold', 4: 'Resolved', 5: 'Closed'};
+                    const fsStatus = fsStatusMap[item.freshservice_status] || 'Unknown';
+                    const statusClass = {
+                      'Open': 'status-open',
+                      'Pending': 'status-pending',
+                      'On Hold': 'status-pending',
+                      'Resolved': 'status-resolved',
+                      'Closed': 'status-completed'
+                    }[fsStatus] || '';
+                  %>
+                  <% if (item.ticket_id) { %>
+                    <span class="status-badge <%= statusClass %>"><%= fsStatus %></span>
+                  <% } %>
+                  <% if (item.resolved) { %>
+                    <span class="status-badge status-completed" style="font-size:0.72rem;padding:0.15rem 0.4rem">Resolved</span>
+                  <% } %>
+                </div>
                 <div class="history-ticket-col">
                   <% if (item.ticket_id) { %>
                     <a href="https://servicedesk.acitech.org/a/tickets/<%= item.ticket_id %>?current_tab=details" target="_blank" class="ref-chip ticket-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg> &nbsp;#<%= item.ticket_id %></a>
@@ -216,6 +235,7 @@
                 <div class="history-device-col">
                   <a href="/devices/<%= item.device_pk %>" class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= item.asset_tag %> (<%= item.model %>)</a>
                 </div>
+                <div class="history-fs-col" style="min-height: 2.2rem;"></div>
                 <div class="history-ticket-col">
                   <% if (isActive) { %>
                     <span class="status-badge status-active">Active</span>
