@@ -105,7 +105,7 @@
             <tbody>
               <% devices.forEach(d => { %>
               <tr class="clickable-row" onclick="window.location='/devices/<%= d.id %>'">
-                <td><a class="subtle-link" href="/devices/<%= d.id %>"><%= d.asset_tag %></a></td>
+                <td><a href="/devices/<%= d.id %>" class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>&nbsp;<%= d.asset_tag %></a></td>
                 <td><%= d.serial_number %></td>
                 <td><%= d.model %></td>
                 <td><span class="status-badge <%= statusClass(d.status) %>"><%= d.status %></span></td>

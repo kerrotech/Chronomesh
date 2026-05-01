@@ -18,6 +18,17 @@ try { db.exec(`ALTER TABLE damage_history ADD COLUMN resolved INTEGER DEFAULT 0`
 try { db.exec(`ALTER TABLE students ADD COLUMN notes TEXT`); } catch {}
 try { db.exec(`ALTER TABLE damage_history ADD COLUMN freshservice_status INTEGER DEFAULT 1`); } catch {}
 
+// Normalize invalid asset tags: asset_tag_raw exists but no device match
+try {
+  db.exec(`
+    UPDATE damage_history SET asset_tag_raw = 'Invalid Asset'
+    WHERE asset_tag_raw IS NOT NULL
+      AND trim(asset_tag_raw) != ''
+      AND asset_tag_raw != 'Invalid Asset'
+      AND device_id IS NULL
+  `);
+} catch {}
+
 // View engine
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -38,6 +49,28 @@ app.locals.formatDate = function(dateStr) {
   if (dateStr === 'Unknown') return 'Unknown';
   const d = new Date(dateStr + 'T00:00:00');
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+};
+
+// Helper: calculate duration between two dates
+app.locals.formatDuration = function(startDate, endDate) {
+  if (!startDate) return '';
+  const start = new Date(startDate === 'Unknown' ? '2000-01-01' : startDate);
+  const end = endDate ? new Date(endDate) : new Date();
+  const diffMs = end - start;
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 21) {
+    return diffDays + ' day' + (diffDays !== 1 ? 's' : '');
+  } else if (diffDays < 90) {
+    const weeks = Math.floor(diffDays / 7);
+    return weeks + ' week' + (weeks !== 1 ? 's' : '');
+  } else if (diffDays < 730) {
+    const months = Math.floor(diffDays / 30);
+    return months + ' month' + (months !== 1 ? 's' : '');
+  } else {
+    const years = Math.floor(diffDays / 365);
+    return years + ' year' + (years !== 1 ? 's' : '');
+  }
 };
 
 // Helper: build query string preserving params

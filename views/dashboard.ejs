@@ -136,8 +136,8 @@
             <th>Date</th>
             <th>Ticket</th>
             <th>Asset Tag</th>
-            <th>Part</th>
-            <th>Issue</th>
+            <th>Symptoms</th>
+            <th>Damage/Malfunction</th>
           </tr>
         </thead>
         <tbody>
@@ -149,7 +149,7 @@
               <% if (d.device_pk) { %>
                 <a class="ref-chip device-chip" href="/devices/<%= d.device_pk %>"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= d.asset_tag %></a>
               <% } else { %>
-                <span class="status-badge status-damaged">Invalid Asset</span>
+                <span class="ref-chip device-chip" style="opacity:0.6;color:#9b9bab"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;Invalid Asset</span>
               <% } %>
             </td>
             <td><%= d.part || '' %></td>

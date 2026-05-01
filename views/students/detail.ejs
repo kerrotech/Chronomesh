@@ -3,6 +3,9 @@
     <!-- ── Left Sidebar: Student Info ── -->
     <aside class="student-info-sidebar">
       <section class="panel">
+        <div class="panel-head">
+          <h2>Student Panel</h2>
+        </div>
         <!-- Back button + Student name -->
         <div class="student-info-header">
           <a href="/students" class="back-btn" title="Back to Students">
@@ -28,9 +31,9 @@
           <a class="button button-ghost-grey btn-sm" href="https://servicedesk.acitech.org/search/tickets?term=<%= student.student_id %>" target="_blank">Freshservice</a>
         </div>
 
-        <!-- Student info: ID, Grade, Email, Device, Notes -->
+        <!-- Student info: ID, Email, Grade -->
         <div class="student-info-details">
-          <div class="student-information-label">Student Information</div>
+          <div class="student-information-label" style="text-align:center">Student Attributes</div>
 
           <!-- ID -->
           <div class="info-row">
@@ -43,14 +46,6 @@
             </div>
           </div>
 
-          <!-- Grade -->
-          <div class="info-row">
-            <span class="info-label">Grade</span>
-            <div class="info-value">
-              <span><%= student.grade %></span>
-            </div>
-          </div>
-
           <!-- Email -->
           <div class="info-row">
             <span class="info-label">Email</span>
@@ -59,6 +54,14 @@
               <button class="copy-btn" title="Copy Email" onclick="window.copyToClipboard('<%= student.email %>'); return false;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               </button>
+            </div>
+          </div>
+
+          <!-- Grade -->
+          <div class="info-row">
+            <span class="info-label">Grade</span>
+            <div class="info-value">
+              <span><%= student.grade %></span>
             </div>
           </div>
 
@@ -153,15 +156,28 @@
       <!-- Combined History: Assignments + Damages -->
       <section class="panel">
         <div class="panel-head">
-          <h2>History</h2>
+          <h2>History Panel</h2>
           <span><%= mergedHistory.length %> records</span>
         </div>
         <% if (mergedHistory.length) { %>
         <div class="history-list">
-          <% mergedHistory.forEach(item => { %>
+          <% mergedHistory.forEach((item, idx) => { %>
             <% if (item.type === 'damage') { %>
               <%
                 const dmgDate = formatDate(item.damage_date);
+                // Find previous damage (newer chronologically, earlier in array) or now
+                let nextDamageDate = idx > 0 ? mergedHistory[idx - 1].type === 'damage' ? mergedHistory[idx - 1].damage_date : null : null;
+                // If we didn't find the immediately previous damage, search backwards
+                if (!nextDamageDate && idx > 0) {
+                  for (let i = idx - 1; i >= 0; i--) {
+                    if (mergedHistory[i].type === 'damage') {
+                      nextDamageDate = mergedHistory[i].damage_date;
+                      break;
+                    }
+                  }
+                }
+                const durationStr = nextDamageDate ? formatDuration(item.damage_date, nextDamageDate) : formatDuration(item.damage_date, null);
+
                 // Find assignment that was active during damage
                 let activeAssignment = null;
                 if (item.device_pk) {
@@ -178,31 +194,43 @@
               %>
               <div class="history-item history-damage">
                 <div class="history-date-col">
-                  <span class="history-date"><%= dmgDate %></span>
+                  <% const rawIssue = item.issue || 'Unknown'; %>
+                  <% const isOtherIssue = rawIssue === 'Other (Please be specific)'; %>
+                  <span class="history-date history-date-emphasis"><%= dmgDate %></span>
+                  <span class="damage-line" style="font-size:0.85rem;color:var(--muted)"><%= durationStr %></span>
+                  <span class="damage-line"><strong>Damage/Malfunction:</strong> <%= item.part || 'Unknown' %></span>
+                  <% if (item.issue && !isOtherIssue) { %>
+                    <span class="damage-line"><strong>Symptoms:</strong> <%= rawIssue %></span>
+                  <% } %>
                 </div>
-                <div class="history-middle-col">
-                  <span class="history-type-badge">Damage Report</span>
+                <div class="history-description-col">
+                  <% if (item.description) { %>
+                    <div class="damage-description"><%= item.description %></div>
+                  <% } %>
                   <% if (activeAssignment) { %>
-                    <span class="history-duration"><%= formatDate(activeAssignment.assigned_date) %> → <%= activeAssignment.returned_date ? formatDate(activeAssignment.returned_date) : 'Current' %></span>
+                    <span class="history-duration" style="font-size:0.8rem;color:var(--muted)"><strong>Service Time:</strong> <%= formatDate(activeAssignment.assigned_date) %> → <%= activeAssignment.returned_date ? formatDate(activeAssignment.returned_date) : 'Current' %></span>
                   <% } %>
                 </div>
-                <div class="history-device-col">
-                  <% if (item.device_pk) { %>
-                    <a href="/devices/<%= item.device_pk %>" class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= item.asset_tag %></a>
-                  <% } else if (item.asset_tag_raw) { %>
-                    <span class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= item.asset_tag_raw %></span>
-                  <% } %>
-                </div>
-                <div class="history-fs-col">
+                <div class="history-damage-right-col">
+                  <div class="history-device-ticket-col">
+                    <% if (item.device_pk) { %>
+                      <a href="/devices/<%= item.device_pk %>" class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= item.asset_tag %></a>
+                    <% } else if (item.asset_tag_raw) { %>
+                      <span class="ref-chip device-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> &nbsp;<%= item.asset_tag_raw %></span>
+                    <% } %>
+                    <% if (item.ticket_id) { %>
+                      <a href="https://servicedesk.acitech.org/a/tickets/<%= item.ticket_id %>?current_tab=details" target="_blank" class="ref-chip ticket-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg> &nbsp;#<%= item.ticket_id %></a>
+                    <% } %>
+                  </div>
+                  <div class="history-status-col history-status-inline">
                   <%
-                    const fsStatusMap = {1: 'Open', 2: 'Pending', 3: 'On Hold', 4: 'Resolved', 5: 'Closed'};
+                    const fsStatusMap = {1: 'Open', 2: 'Pending', 3: 'Pending', 4: 'Resolved', 5: 'Closed'};
                     const fsStatus = fsStatusMap[item.freshservice_status] || 'Unknown';
                     const statusClass = {
-                      'Open': 'status-open',
-                      'Pending': 'status-pending',
-                      'On Hold': 'status-pending',
-                      'Resolved': 'status-resolved',
-                      'Closed': 'status-completed'
+                      'Open': 'status-ticket-open',
+                      'Pending': 'status-ticket-pending',
+                      'Resolved': 'status-ticket-resolved',
+                      'Closed': 'status-ticket-resolved'
                     }[fsStatus] || '';
                   %>
                   <% if (item.ticket_id) { %>
@@ -211,11 +239,7 @@
                   <% if (item.resolved) { %>
                     <span class="status-badge status-completed" style="font-size:0.72rem;padding:0.15rem 0.4rem">Resolved</span>
                   <% } %>
-                </div>
-                <div class="history-ticket-col">
-                  <% if (item.ticket_id) { %>
-                    <a href="https://servicedesk.acitech.org/a/tickets/<%= item.ticket_id %>?current_tab=details" target="_blank" class="ref-chip ticket-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg> &nbsp;#<%= item.ticket_id %></a>
-                  <% } %>
+                  </div>
                 </div>
               </div>
             <% } else { %>

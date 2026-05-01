@@ -76,13 +76,12 @@ router.get('/', (req, res) => {
   const freqStudentMin = parseInt(db.prepare("SELECT value FROM settings WHERE key = 'freq_student_min'").get()?.value) || 2;
   const freqStudentDays = parseInt(db.prepare("SELECT value FROM settings WHERE key = 'freq_student_days'").get()?.value) || 90;
 
-  // Count must match what's shown on the student detail damage history tab
-  // Student detail shows all records for that student, so count all records here too
+  // Count only records within the time window to match repeat offender criteria
   const frequentStudents = db.prepare(`
     SELECT s.id as student_pk, s.student_id, s.first_name, s.last_name, s.grade, s.status,
       (SELECT GROUP_CONCAT(d.asset_tag, ', ') FROM devices d WHERE d.current_student_id = s.id) as current_devices,
       (SELECT d.id FROM devices d WHERE d.current_student_id = s.id LIMIT 1) as current_device_id,
-      (SELECT COUNT(*) FROM damage_history dh2 WHERE dh2.student_id = s.id) as count
+      (SELECT COUNT(*) FROM damage_history dh2 WHERE dh2.student_id = s.id AND dh2.damage_date >= date('now', '-' || ? || ' days')) as count
     FROM students s
     WHERE s.id IN (
       SELECT dh.student_id FROM damage_history dh
@@ -91,7 +90,7 @@ router.get('/', (req, res) => {
       HAVING COUNT(*) >= ?
     )
     ORDER BY count DESC
-  `).all(freqStudentDays, freqStudentMin);
+  `).all(freqStudentDays, freqStudentDays, freqStudentMin);
 
   // Build a set of frequent student PKs for template use
   const frequentStudentIds = new Set(frequentStudents.map(s => s.student_pk));
@@ -166,19 +165,48 @@ router.get('/:id', (req, res) => {
     ORDER BY dh.damage_date DESC
   `).all(req.params.id);
 
-  // Check if student is a repeat offender (configured threshold)
+  // Normalize invalid assets: if no matched device, mark as 'Invalid Asset'
+  damageHistory.forEach(d => {
+    if (d.asset_tag_raw && d.asset_tag_raw !== 'Invalid Asset' && !d.device_pk) {
+      d.asset_tag_raw = 'Invalid Asset';
+    }
+  });
+
+  // Keep all claims for this student, but suppress duplicate asset tags.
+  // If a row has no asset tag or is an invalid asset, keep it.
+  const seenAssetTags = new Set();
+  const displayDamageHistory = damageHistory.filter((row) => {
+    const rawTag = row.asset_tag_raw || row.asset_tag || '';
+    const assetTag = String(rawTag).trim().toUpperCase();
+    if (!assetTag || assetTag === 'INVALID ASSET') return true;
+    if (seenAssetTags.has(assetTag)) return false;
+    seenAssetTags.add(assetTag);
+    return true;
+  });
+
+  // Check if student is a repeat offender (configured threshold + time window)
   const freqStudentMin = parseInt(db.prepare("SELECT value FROM settings WHERE key = 'freq_student_min'").get()?.value) || 2;
-  const damageCount = damageHistory.length;
-  const isRepeatOffender = damageCount >= freqStudentMin;
+  const freqStudentDays = parseInt(db.prepare("SELECT value FROM settings WHERE key = 'freq_student_days'").get()?.value) || 90;
+  const damageCount = displayDamageHistory.length;
+
+  // Only count incidents within the specified time window
+  const cutoffDate = new Date();
+  cutoffDate.setDate(cutoffDate.getDate() - freqStudentDays);
+  const recentDamageCount = displayDamageHistory.filter(d => {
+    const dmgDate = new Date(d.damage_date);
+    return dmgDate >= cutoffDate;
+  }).length;
+
+  const isRepeatOffender = recentDamageCount >= freqStudentMin;
 
   // Create damage-only history with time since last damage
   const mergedHistory = [];
-  for (let i = 0; i < damageHistory.length; i++) {
-    const current = damageHistory[i];
+  for (let i = 0; i < displayDamageHistory.length; i++) {
+    const current = displayDamageHistory[i];
     let timeSinceLast = null;
 
     if (i > 0) {
-      const prev = damageHistory[i - 1];
+      const prev = displayDamageHistory[i - 1];
       const currDate = new Date(current.damage_date);
       const prevDate = new Date(prev.damage_date);
       const diffMs = prevDate.getTime() - currDate.getTime();

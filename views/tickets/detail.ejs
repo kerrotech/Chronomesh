@@ -1,0 +1,270 @@
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="page-title-row">
+      <div class="page-title-with-back">
+        <a href="/tickets" class="back-btn" title="Back to Tickets">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </a>
+        <div>
+          <h1>Ticket #<%= fsTicket.ticket_id %></h1>
+          <p class="subtitle">FreshService vs Chronomesh Comparison</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page-main">
+
+  <!-- Comparison Grid -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+
+    <!-- FreshService Data (Left) -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>FreshService Data</h2>
+        <span style="color: var(--text-muted); font-size: 0.9rem;">Raw Import</span>
+      </div>
+
+      <div class="info-grid" style="gap: 0.75rem;">
+        <div>
+          <span class="label">Ticket ID</span>
+          <div style="margin-top: 0.25rem;">
+            <a href="https://servicedesk.acitech.org/a/tickets/<%= fsTicket.ticket_id %>?current_tab=details" target="_blank" class="ref-chip">
+              #<%= fsTicket.ticket_id %>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <span class="label">Subject</span>
+          <p style="margin: 0; font-size: 0.95rem;"><%= fsTicket.subject || '—' %></p>
+        </div>
+
+        <div>
+          <span class="label">Status</span>
+          <p style="margin: 0; font-size: 0.95rem;">
+            <%
+              let status = '';
+              if (fsTicket.status === 1) status = 'Open';
+              else if (fsTicket.status === 2) status = 'Open';
+              else if (fsTicket.status === 3) status = 'Pending';
+              else if (fsTicket.status === 4) status = 'Closed';
+              else if (fsTicket.status === 5) status = 'Closed';
+              else status = 'Status ' + fsTicket.status;
+            %>
+            <span class="status-badge"><%= status %></span>
+          </p>
+        </div>
+
+        <div>
+          <span class="label">Created</span>
+          <p style="margin: 0; font-size: 0.95rem;"><%= formatDate(fsTicket.created_at) %></p>
+        </div>
+
+        <div>
+          <span class="label">Student ID</span>
+          <p style="margin: 0; font-size: 0.95rem; <% if (!fsTicket.student_id) { %>color: var(--text-muted);<% } %>">
+            <% if (fsTicket.student_id) { %>
+              <span style="font-weight: 600; font-family: monospace;"><%= fsTicket.student_id %></span>
+            <% } else { %>
+              <span>—</span>
+            <% } %>
+          </p>
+        </div>
+
+        <div>
+          <span class="label">Asset Tag</span>
+          <p style="margin: 0; font-size: 0.95rem; <% if (!fsTicket.asset_tag) { %>color: var(--text-muted);<% } %>">
+            <% if (fsTicket.asset_tag) { %>
+              <span style="font-weight: 600; font-family: monospace;"><%= fsTicket.asset_tag %></span>
+            <% } else { %>
+              <span>—</span>
+            <% } %>
+          </p>
+        </div>
+
+        <div>
+          <span class="label">Symptoms</span>
+          <p style="margin: 0; font-size: 0.95rem; <% if (!fsTicket.issue) { %>color: var(--text-muted);<% } %>">
+            <% if (fsTicket.issue) { %>
+              <%= fsTicket.issue %>
+            <% } else { %>
+              <span>—</span>
+            <% } %>
+          </p>
+        </div>
+
+        <div>
+          <span class="label">Damage/Malfunction</span>
+          <p style="margin: 0; font-size: 0.95rem; <% if (!fsTicket.part) { %>color: var(--text-muted);<% } %>">
+            <% if (fsTicket.part) { %>
+              <%= fsTicket.part %>
+            <% } else { %>
+              <span>—</span>
+            <% } %>
+          </p>
+        </div>
+
+        <div>
+          <span class="label">Description</span>
+          <p style="margin: 0; font-size: 0.95rem; <% if (!fsTicket.brief_description) { %>color: var(--text-muted);<% } %>">
+            <% if (fsTicket.brief_description) { %>
+              <%= fsTicket.brief_description %>
+            <% } else { %>
+              <span>—</span>
+            <% } %>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chronomesh Data (Right) -->
+    <section class="panel" style="<% if (!chromoRecord) { %>background-color: var(--surface); border-color: var(--border);<% } %>">
+      <div class="panel-head">
+        <h2>Chronomesh Data</h2>
+        <% if (chromoRecord) { %>
+          <span style="color: var(--accent); font-weight: 600;">✓ Linked</span>
+        <% } else { %>
+          <span style="color: var(--text-muted); font-size: 0.9rem;">Not Found</span>
+        <% } %>
+      </div>
+
+      <% if (chromoRecord) { %>
+      <div class="info-grid" style="gap: 0.75rem;">
+        <div>
+          <span class="label">Ticket ID</span>
+          <p style="margin: 0; font-size: 0.95rem; font-weight: 600;"><%= chromoRecord.ticket_id %></p>
+        </div>
+
+        <div>
+          <span class="label">Student</span>
+          <p style="margin: 0; font-size: 0.95rem;">
+            <% if (chromoRecord.student_id) { %>
+              <a href="/students/<%= chromoRecord.id %>" class="student-chip">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <%= chromoRecord.sid %> — <%= chromoRecord.first_name %> <%= chromoRecord.last_name %>
+              </a>
+            <% } else { %>
+              <span style="color: var(--text-muted);">—</span>
+            <% } %>
+          </p>
+        </div>
+
+        <div>
+          <span class="label">Device</span>
+          <p style="margin: 0; font-size: 0.95rem;">
+            <% if (chromoRecord.asset_tag) { %>
+              <span style="font-weight: 600; font-family: monospace;"><%= chromoRecord.asset_tag %></span> (<%= chromoRecord.model %>) — <span class="status-badge"><%= chromoRecord.device_status %></span>
+            <% } else { %>
+              <span style="color: var(--text-muted);">—</span>
+            <% } %>
+          </p>
+        </div>
+
+        <div>
+          <span class="label">Device Serial</span>
+          <p style="margin: 0; font-size: 0.9rem; font-family: monospace;"><%= chromoRecord.serial_number || '—' %></p>
+        </div>
+
+        <div>
+          <span class="label">Symptoms</span>
+          <p style="margin: 0; font-size: 0.95rem;"><%= chromoRecord.issue || '—' %></p>
+        </div>
+
+        <div>
+          <span class="label">Damage/Malfunction</span>
+          <p style="margin: 0; font-size: 0.95rem;"><%= chromoRecord.part || '—' %></p>
+        </div>
+
+        <div>
+          <span class="label">Damage Date</span>
+          <p style="margin: 0; font-size: 0.95rem;"><%= formatDate(chromoRecord.damage_date) %></p>
+        </div>
+
+        <div>
+          <span class="label">Description</span>
+          <p style="margin: 0; font-size: 0.95rem;"><%= chromoRecord.description || '—' %></p>
+        </div>
+      </div>
+      <% } else { %>
+      <div class="empty"><p>This ticket is not yet linked in chronomesh.db</p></div>
+      <% } %>
+    </section>
+
+  </div>
+
+  <!-- Related Damage (if student exists) -->
+  <% if (chromoRecord && relatedDamage.length > 0) { %>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Related Damage Records</h2>
+      <span><%= formatNum(relatedDamage.length) %> other tickets for this student</span>
+    </div>
+
+    <div class="table-wrap">
+      <table style="font-size: 0.9rem;">
+        <thead>
+          <tr>
+            <th style="width:6.5rem">Ticket #</th>
+            <th style="width:7rem">Date</th>
+            <th style="width:7rem">Asset Tag</th>
+            <th style="width:8rem">Issue</th>
+            <th>Part</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% relatedDamage.forEach(d => { %>
+          <tr>
+            <td>
+              <% if (d.ticket_id) { %>
+                <a href="/tickets/<%= d.ticket_id %>" class="ref-chip">#<%= d.ticket_id %></a>
+              <% } else { %>
+                <span class="meta">Local</span>
+              <% } %>
+            </td>
+            <td><small><%= formatDate(d.damage_date) %></small></td>
+            <td><small><%= d.asset_tag || '—' %></small></td>
+            <td><small><%= d.issue || '—' %></small></td>
+            <td><small><%= d.part || '—' %></small></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <% } %>
+
+  <style>
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .info-grid > div {
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .info-grid > div:last-child {
+      border-bottom: none;
+    }
+    .label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      background-color: var(--surface-hover);
+      color: var(--text);
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+    }
+  </style>
+
+</main>

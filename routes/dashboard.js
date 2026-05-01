@@ -71,16 +71,16 @@ router.get('/queue', async (req, res) => {
   // If API key is configured, try to check fresh statuses
   if (apiKey) {
     try {
-      // Get unresolved tickets with their freshservice status
+      // Get unresolved tickets with status 1-3 (Open, Pending, On Hold)
       const openTickets = db.prepare(`
         SELECT DISTINCT ticket_id FROM damage_history
         WHERE ticket_id IS NOT NULL
           AND resolved = 0
-          AND (freshservice_status = 1 OR freshservice_status = 2)
+          AND (freshservice_status = 1 OR freshservice_status = 2 OR freshservice_status = 3)
       `).all();
 
       validTicketIds = openTickets.map(t => t.ticket_id);
-      console.log(`[Queue] Found ${validTicketIds.length} open/pending tickets from damage history`);
+      console.log(`[Queue] Found ${validTicketIds.length} active tickets (status 1-3) from damage history`);
     } catch (err) {
       console.error('[Queue] Error filtering by status:', err.message);
     }
@@ -89,12 +89,12 @@ router.get('/queue', async (req, res) => {
   let rows = [];
 
   if (validTicketIds.length > 0) {
-    // Use the ticket IDs with status 1 or 2
+    // Use the ticket IDs with status 2 (Pending) or 3 (On Hold)
     const placeholders = validTicketIds.map(() => '?').join(',');
     rows = db.prepare(`
       SELECT
         dh.id, dh.ticket_id, dh.damage_date, dh.created_at,
-        dh.part, dh.issue, dh.description, dh.asset_tag_raw,
+        dh.part, dh.issue, dh.description, dh.asset_tag_raw, dh.freshservice_status,
         d.asset_tag, d.model, d.id as device_pk, d.status as device_status,
         s.first_name, s.last_name, s.student_id as sid, s.id as student_pk, s.grade
       FROM damage_history dh
@@ -105,17 +105,17 @@ router.get('/queue', async (req, res) => {
       LIMIT 500
     `).all(...validTicketIds);
   } else {
-    // Fallback: use local unresolved filter (for when API key is not set or no open tickets)
+    // Fallback: use status 1-3 filter even without API key
     rows = db.prepare(`
       SELECT
         dh.id, dh.ticket_id, dh.damage_date, dh.created_at,
-        dh.part, dh.issue, dh.description, dh.asset_tag_raw,
+        dh.part, dh.issue, dh.description, dh.asset_tag_raw, dh.freshservice_status,
         d.asset_tag, d.model, d.id as device_pk, d.status as device_status,
         s.first_name, s.last_name, s.student_id as sid, s.id as student_pk, s.grade
       FROM damage_history dh
       LEFT JOIN devices d ON dh.device_id = d.id
       LEFT JOIN students s ON dh.student_id = s.id
-      WHERE dh.ticket_id IS NOT NULL AND COALESCE(dh.resolved, 0) = 0
+      WHERE dh.ticket_id IS NOT NULL AND COALESCE(dh.resolved, 0) = 0 AND (dh.freshservice_status = 1 OR dh.freshservice_status = 2 OR dh.freshservice_status = 3)
       ORDER BY dh.damage_date DESC, dh.id DESC
       LIMIT 500
     `).all();

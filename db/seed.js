@@ -85,12 +85,43 @@ function addDays(dateStr, days) {
 
 // ── Main seed ──
 function seed() {
-  // Remove existing DB
-  if (fs.existsSync(DB_PATH)) fs.unlinkSync(DB_PATH);
+  // Remove existing DB with retry logic
+  if (fs.existsSync(DB_PATH)) {
+    try {
+      fs.unlinkSync(DB_PATH);
+    } catch (err) {
+      if (err.code === 'EBUSY') {
+        console.log('Database file locked, attempting to move it instead...');
+        try {
+          fs.renameSync(DB_PATH, DB_PATH + '.backup');
+          fs.existsSync(DB_PATH + '-shm') && fs.unlinkSync(DB_PATH + '-shm');
+          fs.existsSync(DB_PATH + '-wal') && fs.unlinkSync(DB_PATH + '-wal');
+        } catch (e) {
+          console.warn('Could not remove old database, this may cause issues:', e.message);
+        }
+      } else {
+        throw err;
+      }
+    }
+  }
 
   const db = new Database(DB_PATH);
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');
+
+  // Drop existing tables if they exist
+  try {
+    db.exec(`
+      DROP TABLE IF EXISTS device_assignments;
+      DROP TABLE IF EXISTS service_history;
+      DROP TABLE IF EXISTS damage_history;
+      DROP TABLE IF EXISTS devices;
+      DROP TABLE IF EXISTS students;
+      DROP TABLE IF EXISTS settings;
+    `);
+  } catch (e) {
+    console.log('Note: Some tables may not have existed, continuing...');
+  }
 
   // Run schema
   const schema = fs.readFileSync(SCHEMA_PATH, 'utf8');

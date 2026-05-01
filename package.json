@@ -6,7 +6,17 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "seed": "node db/seed.js"
+    "seed": "node db/seed.js",
+    "import": "node db/import-chromebook-data.js",
+    "clean": "node db/clean-and-import.js",
+    "import-older": "node db/import-older-tickets.js",
+    "import-all-older": "node db/import-all-older-tickets.js",
+    "clean-and-link": "node db/clean-and-link.js",
+    "fetch-tickets": "node db/fetch-freshservice-tickets.js",
+    "clean-ticket-data": "node db/clean-ticket-data.js",
+    "export-csv": "node db/export-freshservice-csv.js",
+    "detect-dupes": "node db/detect-dupes.js",
+    "sync-tickets": "node db/sync-tickets.js"
   },
   "dependencies": {
     "better-sqlite3": "^11.0.0",

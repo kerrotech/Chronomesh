@@ -818,9 +818,9 @@ textarea:focus {
 
 /* ── FreshService Ticket Status Badges ── */
 .status-ticket { display: inline-block; margin-left: 0.5rem; }
-.status-ticket-open { background: rgba(255,179,92,0.15); color: #ffb35c; }
-.status-ticket-pending { background: rgba(108,140,255,0.15); color: #6c8cff; }
-.status-ticket-onhold { background: rgba(255,179,92,0.15); color: #ffb35c; }
+.status-ticket-open { background: rgba(255,97,97,0.15); color: #ff6161; }
+.status-ticket-pending { background: rgba(245,158,11,0.15); color: #f59e0b; }
+.status-ticket-onhold { background: rgba(245,158,11,0.15); color: #f59e0b; }
 .status-ticket-resolved { background: rgba(108,140,255,0.12); color: #849eff; }
 
 /* ── Search Dropdown ── */
@@ -2139,6 +2139,15 @@ a.student-chip:hover {
   gap: 0.8rem;
 }
 
+.panel-section-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text);
+}
+
 .student-info-header {
   display: flex;
   align-items: center;
@@ -2275,7 +2284,7 @@ a.student-chip:hover {
   background: var(--bg);
   transition: border-color 0.12s ease;
   display: grid;
-  grid-template-columns: auto 2fr 1fr 1fr auto;
+  grid-template-columns: auto 1fr auto auto;
   gap: 0.8rem;
   align-items: start;
 }
@@ -2286,6 +2295,7 @@ a.student-chip:hover {
 
 .history-damage {
   border-left: 3px solid var(--danger);
+  grid-template-columns: minmax(190px, 240px) 1fr auto;
 }
 
 .history-assignment {
@@ -2303,6 +2313,17 @@ a.student-chip:hover {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text);
+}
+
+.history-date-emphasis {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.damage-line {
+  font-size: 0.83rem;
+  color: var(--text);
+  line-height: 1.35;
 }
 
 .history-middle-col {
@@ -2328,6 +2349,65 @@ a.student-chip:hover {
 .history-duration {
   font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+.damage-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.damage-type-part {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.damage-description {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.history-date-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.history-description-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.history-device-ticket-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.history-damage-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-end;
+}
+
+.history-status-inline {
+  align-items: flex-end;
+}
+
+.history-status-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: flex-end;
+  white-space: nowrap;
 }
 
 .history-device-col {
@@ -2362,6 +2442,7 @@ a.student-chip:hover {
 }
 
 .student-info-action-buttons .button {
+
   text-align: center;
   justify-content: center;
 }
@@ -2374,11 +2455,26 @@ a.student-chip:hover {
   }
 
   .history-item {
-    grid-template-columns: auto 1fr 1fr auto;
+    grid-template-columns: auto 1fr auto;
   }
 
-  .history-fs-col {
+  .history-damage {
+    grid-template-columns: 1fr;
+  }
+
+  .history-damage-right-col,
+  .history-device-ticket-col,
+  .history-status-inline {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .history-status-col {
     display: none;
+  }
+
+  .history-status-inline {
+    display: flex;
   }
 }
 

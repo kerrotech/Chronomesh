@@ -129,13 +129,38 @@ router.get('/:id', (req, res) => {
     FROM damage_history dh
     LEFT JOIN students s ON dh.student_id = s.id
     WHERE dh.device_id = ?
-      AND dh.id = (
-        SELECT MIN(dh2.id) FROM damage_history dh2
-        WHERE dh2.device_id = dh.device_id
-          AND (dh2.student_id = dh.student_id OR (dh2.student_id IS NULL AND dh.student_id IS NULL))
-      )
-    ORDER BY dh.damage_date DESC
+    ORDER BY dh.damage_date DESC, dh.id DESC
   `).all(req.params.id);
+
+  // Normalize invalid assets for display
+  damageHistory.forEach(d => {
+    if (d.asset_tag_raw && d.asset_tag_raw !== 'Invalid Asset' && !d.device_id) {
+      d.asset_tag_raw = 'Invalid Asset';
+    }
+  });
+
+  // Build merged history: damage records + assignment records sorted by date DESC
+  const mergedHistory = [];
+  for (const d of damageHistory) {
+    mergedHistory.push({ type: 'damage', sortDate: d.damage_date || '0000-00-00', ...d });
+  }
+  for (const a of assignments) {
+    mergedHistory.push({
+      type: 'assignment',
+      sortDate: a.assigned_date === 'Unknown' ? '0000-00-00' : a.assigned_date,
+      ...a,
+    });
+  }
+  mergedHistory.sort((a, b) => (b.sortDate > a.sortDate ? 1 : b.sortDate < a.sortDate ? -1 : 0));
+
+  // Frequent returns check
+  const freqDeviceMin = parseInt(db.prepare("SELECT value FROM settings WHERE key = 'freq_device_min'").get()?.value) || 2;
+  const freqRow = db.prepare(`
+    SELECT COUNT(DISTINCT student_id) as count FROM damage_history
+    WHERE device_id = ? AND student_id IS NOT NULL
+  `).get(req.params.id);
+  const isFrequentDevice = (freqRow?.count || 0) >= freqDeviceMin;
+  const freqDeviceCount = freqRow?.count || 0;
 
   res.render('devices/detail', {
     title: `Device ${device.asset_tag}`,
@@ -144,7 +169,10 @@ router.get('/:id', (req, res) => {
     currentStudent,
     assignments,
     damageHistory,
+    mergedHistory,
     statusClass,
+    isFrequentDevice,
+    freqDeviceCount,
   });
 });
 

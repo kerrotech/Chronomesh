@@ -7,7 +7,7 @@
         </a>
         <div>
           <h1>Chromebook Queue</h1>
-          <p class="subtitle">Open, unresolved FreshService tickets — CB-EXCHANGE &amp; CB-REPLACEMENT</p>
+          <p class="subtitle">Active FreshService tickets — CB-EXCHANGE &amp; CB-REPLACEMENT</p>
         </div>
       </div>
     </div>
@@ -22,7 +22,7 @@
       <label style="flex:1;gap:0">
         <input type="text" id="queueSearch" placeholder="Search by student name, ID, ticket #, or asset tag..." style="width:100%">
       </label>
-      <span class="queue-count" id="queueCount"><%= tickets.length %> open tickets</span>
+      <span class="queue-count" id="queueCount"><%= tickets.length %> active tickets</span>
     </div>
   </section>
 
@@ -59,7 +59,14 @@
                   <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg>
                   &nbsp;#<%= t.ticket_id %>
                 </a>
-                <span class="status-badge status-ticket" data-ticket-id="<%= t.ticket_id %>">Loading...</span>
+                <%
+                  const statusLabels = { 1: 'Open', 2: 'Pending', 3: 'Pending', 4: 'Resolved', 5: 'Closed' };
+                  const status = statusLabels[t.freshservice_status] || 'Unknown';
+                  let statusClass = 'status-ticket-open';
+                  if (status === 'Pending') statusClass = 'status-ticket-pending';
+                  else if (status === 'Resolved' || status === 'Closed') statusClass = 'status-ticket-resolved';
+                %>
+                <span class="status-badge status-ticket <%= statusClass %>"><%= status %></span>
               <% } %>
             </div>
             <% if (t.issue || t.part) { %>
@@ -77,7 +84,7 @@
           </div>
           <% }) %>
         <% } else { %>
-          <div class="queue-col-empty" id="colEmpty<%= grade %>">No open tickets</div>
+          <div class="queue-col-empty" id="colEmpty<%= grade %>">No active tickets</div>
         <% } %>
       </div>
     </div>
@@ -112,7 +119,14 @@
                 <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg>
                 &nbsp;#<%= t.ticket_id %>
               </a>
-              <span class="status-badge status-ticket" data-ticket-id="<%= t.ticket_id %>">Loading...</span>
+              <%
+                const statusLabels = { 1: 'Open', 2: 'Pending', 3: 'Pending', 4: 'Resolved', 5: 'Closed' };
+                const status = statusLabels[t.freshservice_status] || 'Unknown';
+                let statusClass = 'status-ticket-open';
+                if (status === 'Pending') statusClass = 'status-ticket-pending';
+                else if (status === 'Resolved' || status === 'Closed') statusClass = 'status-ticket-resolved';
+              %>
+              <span class="status-badge status-ticket <%= statusClass %>"><%= status %></span>
             <% } %>
           </div>
           <% if (t.issue || t.part) { %>
@@ -187,77 +201,12 @@
           if (gradeCounts[g] !== undefined) gradeCounts[g]++;
         }
       });
-      if (totalCountEl) totalCountEl.textContent = total + ' open ticket' + (total !== 1 ? 's' : '');
+      if (totalCountEl) totalCountEl.textContent = total + ' active ticket' + (total !== 1 ? 's' : '');
       gradeMeta.forEach(({ g, count, empty }) => {
         if (count) count.textContent = gradeCounts[g];
         if (empty) empty.hidden = gradeCounts[g] > 0;
       });
       if (otherCountEl) otherCountEl.textContent = gradeCounts.other;
-    });
-  }
-})();
-
-// Fetch FreshService ticket statuses
-(function() {
-  const ticketBadges = document.querySelectorAll('.status-ticket[data-ticket-id]');
-  const ticketIds = Array.from(ticketBadges).map(b => b.dataset.ticketId);
-
-  if (ticketIds.length === 0) return;
-
-  // Fetch all ticket statuses
-  const statusMap = {};
-  const statusLabels = {
-    1: 'Open',
-    2: 'Pending',
-    3: 'On Hold',
-    4: 'Resolved',
-    5: 'Closed'
-  };
-
-  // Try to fetch from local cache first, then from API
-  const cacheKey = 'fs-ticket-statuses';
-  const cached = localStorage.getItem(cacheKey);
-  const now = Date.now();
-
-  if (cached) {
-    try {
-      const { data, timestamp } = JSON.parse(cached);
-      // Cache for 5 minutes
-      if (now - timestamp < 5 * 60 * 1000) {
-        Object.assign(statusMap, data);
-        updateBadges(statusMap);
-        return;
-      }
-    } catch (e) {}
-  }
-
-  // Fetch from API endpoint (we'll create this in dashboard.js)
-  fetch('/api/freshservice-statuses?tickets=' + ticketIds.join(','))
-    .then(r => r.json())
-    .then(data => {
-      Object.assign(statusMap, data);
-      localStorage.setItem(cacheKey, JSON.stringify({ data: statusMap, timestamp: now }));
-      updateBadges(statusMap);
-    })
-    .catch(err => {
-      console.error('Failed to fetch ticket statuses:', err);
-      // Show default "Open" status as fallback
-      ticketIds.forEach(id => statusMap[id] = 'Open');
-      updateBadges(statusMap);
-    });
-
-  function updateBadges(statuses) {
-    ticketBadges.forEach(badge => {
-      const ticketId = badge.dataset.ticketId;
-      const status = statuses[ticketId] || 'Unknown';
-      badge.textContent = status;
-
-      // Add color coding
-      badge.classList.remove('status-ticket-open', 'status-ticket-pending', 'status-ticket-onhold', 'status-ticket-resolved', 'status-ticket-closed');
-      if (status === 'Open') badge.classList.add('status-ticket-open');
-      else if (status === 'Pending') badge.classList.add('status-ticket-pending');
-      else if (status === 'On Hold') badge.classList.add('status-ticket-onhold');
-      else if (status === 'Resolved' || status === 'Closed') badge.classList.add('status-ticket-resolved');
     });
   }
 })();

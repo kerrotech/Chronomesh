@@ -1,0 +1,684 @@
+
+> chronomesh@1.0.0 start
+> node server.js
+
+Uncaught exception: Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at Function.listen (C:\Users\ksummerville\Desktop\PERSONAL\PROJECTS\Chronomesh\node_modules\express\lib\application.js:635:24)
+    at Object.<anonymous> (C:\Users\ksummerville\Desktop\PERSONAL\PROJECTS\Chronomesh\server.js:114:5)
+    at Module._compile (node:internal/modules/cjs/load[0mGET / [32m200[0m 8.679 ms - 19956[0m
+[Queue] Found 2 active tickets (status 1-3) from damage history
+[0mGET /queue [32m200[0m 4.209 ms - 15078[0m
+[Queue] Found 2 active tickets (status 1-3) from damage history
+[0mGET /queue [32m200[0m 5.455 ms - 15078[0m
+[0mGET /.well-known/appspecific/com.chrome.devtools.json [33m404[0m 2.094 ms - 7501[0m
+[0mGET /styles.css [36m304[0m 1.072 ms - -[0m
+[0mGET /app.js [36m304[0m 0.333 ms - -[0m
+[0mGET / [32m200[0m 9.257 ms - 27504[0m
+[0mGET /.well-known/appspecific/com.chrome.devtools.json [33m404[0m 2.523 ms - 7501[0m
+[0mGET /styles.css [36m304[0m 0.558 ms - -[0m
+[0mGET /app.js [36m304[0m 0.409 ms - -[0m
+[0mGET /devices [32m200[0m 6.767 ms - 42541[0m
+[0mGET /.well-known/appspecific/com.chrome.devtools.json [33m404[0m 2.246 ms - 7501[0m
+[0mGET /styles.css [36m304[0m 0.420 ms - -[0m
+[0mGET /app.js [36m304[0m 0.230 ms - -[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 40 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 40 existing.
+[0mGET / [36m304[0m 4.816 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.613 ms - -[0m
+[0mGET /app.js [36m304[0m 0.335 ms - -[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[0mGET /devices [36m304[0m 7.780 ms - -[0m
+[0mGET /.well-known/appspecific/com.chrome.devtools.json [33m404[0m 2.129 ms - 7501[0m
+[0mGET /styles.css [36m304[0m 0.898 ms - -[0m
+[0mGET /app.js [36m304[0m 0.261 ms - -[0m
+[0mGET /devices [36m304[0m 5.489 ms - -[0m
+[0mGET /.well-known/appspecific/com.chrome.devtools.json [33m404[0m 1.482 ms - 7501[0m
+[0mGET /styles.css [36m304[0m 0.738 ms - -[0m
+[0mGET /app.js [36m304[0m 0.793 ms - -[0m
+[0mGET /students [32m200[0m 15.957 ms - 479873[0m
+[0mGET /styles.css [36m304[0m 0.388 ms - -[0m
+[0mGET /app.js [36m304[0m 0.383 ms - -[0m
+[0mGET /students/903 [32m200[0m 5.383 ms - 25962[0m
+[0mGET /styles.css [36m304[0m 0.374 ms - -[0m
+[0mGET /app.js [36m304[0m 0.282 ms - -[0m
+[0mGET /students [36m304[0m 13.620 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.511 ms - -[0m
+[0mGET /app.js [36m304[0m 0.348 ms - -[0m
+[0mPOST /students/import-csv [36m302[0m 101.132 ms - 85[0m
+[0mGET /students?import=success&imported=1907&skipped=0 [32m200[0m 9.386 ms - 775378[0m
+[0mGET /styles.css [36m304[0m 0.259 ms - -[0m
+[0mGET /app.js [36m304[0m 0.289 ms - -[0m
+[0mGET /students/1909 [32m200[0m 3.545 ms - 14084[0m
+[0mGET /styles.css [36m304[0m 0.233 ms - -[0m
+[0mGET /app.js [36m304[0m 0.229 ms - -[0m
+[0mGET /devices [32m200[0m 6.199 ms - 42590[0m
+[0mGET /styles.css [36m304[0m 0.257 ms - -[0m
+[0mGET /app.js [36m304[0m 0.327 ms - -[0m
+[0mGET /students/424 [32m200[0m 4.617 ms - 22636[0m
+[0mGET /styles.css [36m304[0m 0.329 ms - -[0m
+[0mGET /app.js [36m304[0m 0.305 ms - -[0m
+[0mGET /devices [36m304[0m 5.748 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.736 ms - -[0m
+[0mGET /app.js [36m304[0m 0.808 ms - -[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[0mGET /devices [32m200[0m 5.881 ms - 42663[0m
+[0mGET /styles.css [36m304[0m 0.407 ms - -[0m
+[0mGET /app.js [36m304[0m 0.325 ms - -[0m
+[0mGET /students [32m200[0m 16.921 ms - 1335923[0m
+[0mGET /styles.css [36m304[0m 0.436 ms - -[0m
+[0mGET /app.js [36m304[0m 0.286 ms - -[0m
+[0mGET /students/1909 [36m304[0m 3.649 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.303 ms - -[0m
+[0mGET /app.js [36m304[0m 0.269 ms - -[0m
+[0mGET /students [36m304[0m 21.908 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.241 ms - -[0m
+[0mGET /app.js [36m304[0m 0.448 ms - -[0m
+[Queue] Found 0 active tickets (status 1-3) from damage history
+[0mGET /queue [32m200[0m 3.831 ms - 11879[0m
+[0mGET /styles.css [36m304[0m 0.221 ms - -[0m
+[0mGET /app.js [36m304[0m 0.305 ms - -[0m
+[0mGET /about [32m200[0m 2.908 ms - 30198[0m
+[0mGET /styles.css [36m304[0m 0.267 ms - -[0m
+[0mGET /app.js [36m304[0m 0.236 ms - -[0m
+[0mGET /admin [32m200[0m 3.410 ms - 13897[0m
+[0mGET /styles.css [36m304[0m 0.538 ms - -[0m
+[0mGET /app.js [36m304[0m 0.406 ms - -[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+  [+] Ticket #39351: student=20098, asset=011965, part=Battery, issue=Not holding charge, status=2
+  [+] Ticket #39339: student=21166, asset=IDK, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39325: student=20233, asset=012101, part=Screen, issue=Cracked, status=4
+  [+] Ticket #39294: student=19529, asset=10796, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39253: student=20417, asset=012163, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39245: student=19044, asset=009370, part=Battery, issue=Not holding charge, status=5
+  [+] Ticket #39229: student=20283, asset=011895, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39213: student=19206, asset=009836, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39212: student=19361, asset=009781, part=Screen, issue=No Touch, status=5
+  [+] Ticket #39210: student=19281, asset=009508, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39207: student=19161, asset=009385, part=Battery, issue=Not holding charge, status=5
+  [+] Ticket #39192: student=20383, asset=S/NYX09DNEG, part=Battery, issue=Not holding charge, status=5
+  [+] Ticket #39183: student=20447, asset=012125, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39176: student=19529, asset=10796, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39167: student=18885, asset=009581, part=Device, issue=No power, status=5
+  [+] Ticket #39162: student=20750, asset=20250078, part=Battery, issue=Not holding charge, status=5
+  [+] Ticket #39158: student=20511, asset=011849, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39157: student=20520, asset=011900, part=Battery, issue=Not holding charge, status=5
+  [+] Ticket #39155: student=19037, asset=009650, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39154: student=19844, asset=10853, part=Keyboard, issue=Keys not working, status=5
+  [+] Ticket #39141: student=20081, asset=Unsure, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39140: student=20081, asset=012187, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39138: student=19037, asset=009654, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39126: student=20432, asset=012085, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39117: student=20470, asset=doesn't have a tag, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39054: student=19529, asset=10796, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39050: student=19901, asset=1066, part=Device, issue=Restarting, status=5
+  [+] Ticket #39045: student=19372, asset=009848, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39043: student=19372, asset=009848, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39041: student=20070, asset=011975, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39033: student=18902, asset=009985, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39032: student=20097, asset=012195, part=Device, issue=Slow, status=5
+  [+] Ticket #39025: student=20919, asset=20250530, part=Device, issue=No power, status=5
+  [+] Ticket #39022: student=18883, asset=009505, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39016: student=20332, asset=(It has none.), part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39005: student=20885, asset=20250192, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39002: student=19529, asset=10796, part=Screen, issue=Cracked, status=2
+  [+] Ticket #38997: student=20332, asset=012215, part=Screen, issue=Cracked, status=5
+  [+] Ticket #38989: student=21130, asset=20250151, part=Device, issue=No power, status=5
+[FreshService Sync] Synced 39 new tickets, skipped 0 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+  [+] Ticket #39351: student=20098, asset=011965, part=Battery, issue=Not holding charge, status=2
+  [+] Ticket #39339: student=21166, asset=IDK, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39325: student=20233, asset=012101, part=Screen, issue=Cracked, status=4
+  [+] Ticket #39294: student=19529, asset=10796, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39253: student=20417, asset=012163, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39245: student=19044, asset=009370, part=Battery, issue=Not holding charge, status=5
+  [+] Ticket #39229: student=20283, asset=011895, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39213: student=19206, asset=009836, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39212: student=19361, asset=009781, part=Screen, issue=No Touch, status=5
+  [+] Ticket #39210: student=19281, asset=009508, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39207: student=19161, asset=009385, part=Battery, issue=Not holding charge, status=5
+  [+] Ticket #39192: student=20383, asset=S/NYX09DNEG, part=Battery, issue=Not holding charge, status=5
+  [+] Ticket #39183: student=20447, asset=012125, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39176: student=19529, asset=10796, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39167: student=18885, asset=009581, part=Device, issue=No power, status=5
+  [+] Ticket #39162: student=20750, asset=20250078, part=Battery, issue=Not holding charge, status=5
+  [+] Ticket #39158: student=20511, asset=011849, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39157: student=20520, asset=011900, part=Battery, issue=Not holding charge, status=5
+  [+] Ticket #39155: student=19037, asset=009650, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39154: student=19844, asset=10853, part=Keyboard, issue=Keys not working, status=5
+  [+] Ticket #39141: student=20081, asset=Unsure, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39140: student=20081, asset=012187, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39138: student=19037, asset=009654, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39126: student=20432, asset=012085, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39117: student=20470, asset=doesn't have a tag, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39054: student=19529, asset=10796, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39050: student=19901, asset=1066, part=Device, issue=Restarting, status=5
+  [+] Ticket #39045: student=19372, asset=009848, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39043: student=19372, asset=009848, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39041: student=20070, asset=011975, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39033: student=18902, asset=009985, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39032: student=20097, asset=012195, part=Device, issue=Slow, status=5
+  [+] Ticket #39025: student=20919, asset=20250530, part=Device, issue=No power, status=5
+  [+] Ticket #39022: student=18883, asset=009505, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39016: student=20332, asset=(It has none.), part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39005: student=20885, asset=20250192, part=Other (Please be specific), issue=Device Exchange, status=5
+  [+] Ticket #39002: student=19529, asset=10796, part=Screen, issue=Cracked, status=2
+  [+] Ticket #38997: student=20332, asset=012215, part=Screen, issue=Cracked, status=5
+  [+] Ticket #38989: student=21130, asset=20250151, part=Device, issue=No power, status=5
+[FreshService Sync] Synced 39 new tickets, skipped 0 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[0mGET /admin [32m200[0m 2.475 ms - 13897[0m
+[0mGET /styles.css [36m304[0m 0.380 ms - -[0m
+[0mGET /app.js [36m304[0m 0.382 ms - -[0m
+[0mGET /tickets [32m200[0m 11.561 ms - 68947[0m
+[0mGET /styles.css [36m304[0m 0.540 ms - -[0m
+[0mGET /app.js [36m304[0m 0.160 ms - -[0m
+[0mGET /students [32m200[0m 3.915 ms - 10883[0m
+[0mGET /styles.css [36m304[0m 0.404 ms - -[0m
+[0mGET /app.js [36m304[0m 0.353 ms - -[0m
+[0mGET /tickets [36m304[0m 8.333 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.347 ms - -[0m
+[0mGET /app.js [36m304[0m 0.284 ms - -[0m
+[0mGET /devices [32m200[0m 6.749 ms - 34725[0m
+[0mGET /styles.css [36m304[0m 1.735 ms - -[0m
+[0mGET /app.js [36m304[0m 1.050 ms - -[0m
+[0mGET /devices/272 [32m200[0m 3.870 ms - 13654[0m
+[0mGET /styles.css [36m304[0m 0.320 ms - -[0m
+[0mGET /app.js [36m304[0m 0.164 ms - -[0m
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[0mGET /students [36m304[0m 4.061 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.416 ms - -[0m
+[0mGET /app.js [36m304[0m 0.273 ms - -[0m
+[0mPOST /students/import-csv [36m302[0m 80.223 ms - 85[0m
+[0mGET /students?import=success&imported=1907&skipped=0 [32m200[0m 12.337 ms - 1151762[0m
+[0mGET /styles.css [36m304[0m 0.337 ms - -[0m
+[0mGET /app.js [36m304[0m 0.316 ms - -[0m
+[0mGET /students/1 [32m200[0m 3.864 ms - 14078[0m
+[0mGET /styles.css [36m304[0m 0.355 ms - -[0m
+[0mGET /app.js [36m304[0m 0.197 ms - -[0m
+[0mGET /students [32m200[0m 13.688 ms - 1151647[0m
+[0mGET /styles.css [36m304[0m 0.252 ms - -[0m
+[0mGET /app.js [36m304[0m 0.267 ms - -[0m
+[0mGET /devices [36m304[0m 5.441 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.269 ms - -[0m
+[0mGET /app.js [36m304[0m 0.230 ms - -[0m
+[0mGET /students [36m304[0m 21.468 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.267 ms - -[0m
+[0mGET /app.js [36m304[0m 0.392 ms - -[0m
+[0mGET /students/1 [36m304[0m 2.291 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.261 ms - -[0m
+[0mGET /app.js [36m304[0m 0.224 ms - -[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[0mGET /students/1 [36m304[0m 3.590 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.515 ms - -[0m
+[0mGET /app.js [36m304[0m 0.277 ms - -[0m
+[0mGET /devices [32m200[0m 6.584 ms - 35085[0m
+[0mGET /styles.css [36m304[0m 0.256 ms - -[0m
+[0mGET /app.js [36m304[0m 0.196 ms - -[0m
+[0mGET /tickets [32m200[0m 9.965 ms - 72580[0m
+[0mGET /styles.css [36m304[0m 0.643 ms - -[0m
+[0mGET /app.js [36m304[0m 0.653 ms - -[0m
+[Queue] Found 5 active tickets (status 1-3) from damage history
+[0mGET /queue [32m200[0m 5.099 ms - 19780[0m
+[0mGET /styles.css [36m304[0m 0.330 ms - -[0m
+[0mGET /app.js [36m304[0m 0.347 ms - -[0m
+[0mGET /students [32m200[0m 22.279 ms - 1156447[0m
+[0mGET /styles.css [36m304[0m 0.525 ms - -[0m
+[0mGET /app.js [36m304[0m 0.405 ms - -[0m
+[0mGET /students?search=19529&grade=&status=Active [32m200[0m 14.101 ms - 1116358[0m
+[0mGET /styles.css [36m304[0m 0.278 ms - -[0m
+[0mGET /app.js [36m304[0m 0.279 ms - -[0m
+[Queue] Found 5 active tickets (status 1-3) from damage history
+[0mGET /queue [36m304[0m 4.002 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.303 ms - -[0m
+[0mGET /app.js [36m304[0m 0.182 ms - -[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[Queue] Found 5 active tickets (status 1-3) from damage history
+[0mGET /queue [36m304[0m 2.736 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.508 ms - -[0m
+[0mGET /app.js [36m304[0m 0.543 ms - -[0m
+[0mGET / [32m200[0m 4.746 ms - 19989[0m
+[0mGET /styles.css [36m304[0m 0.635 ms - -[0m
+[0mGET /app.js [36m304[0m 0.243 ms - -[0m
+[0mGET /devices [36m304[0m 5.367 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.367 ms - -[0m
+[0mGET /app.js [36m304[0m 0.240 ms - -[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[0mGET /tickets [32m200[0m 8.270 ms - 83703[0m
+[0mGET /styles.css [36m304[0m 0.512 ms - -[0m
+[0mGET /app.js [36m304[0m 0.296 ms - -[0m
+[0mGET /students [32m200[0m 22.509 ms - 1170186[0m
+[0mGET /styles.css [36m304[0m 0.318 ms - -[0m
+[0mGET /app.js [36m304[0m 0.428 ms - -[0m
+[0mGET /students/1 [32m200[0m 3.844 ms - 24144[0m
+[0mGET /styles.css [36m304[0m 0.215 ms - -[0m
+[0mGET /app.js [36m304[0m 0.165 ms - -[0m
+[0mGET /devices [32m200[0m 5.320 ms - 39881[0m
+[0mGET /styles.css [36m304[0m 0.420 ms - -[0m
+[0mGET /app.js [36m304[0m 0.285 ms - -[0m
+[0mGET /devices/272 [32m200[0m 3.611 ms - 15151[0m
+[0mGET /styles.css [36m304[0m 0.252 ms - -[0m
+[0mGET /app.js [36m304[0m 0.344 ms - -[0m
+[0mGET /students [36m304[0m 21.419 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.326 ms - -[0m
+[0mGET /app.js [36m304[0m 0.338 ms - -[0m
+[0mGET /students/1 [36m304[0m 3.704 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.289 ms - -[0m
+[0mGET /app.js [36m304[0m 0.281 ms - -[0m
+[0mGET /devices [36m304[0m 5.488 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.311 ms - -[0m
+[0mGET /app.js [36m304[0m 0.410 ms - -[0m
+[0mGET /devices/330 [32m200[0m 3.628 ms - 12768[0m
+[0mGET /styles.css [36m304[0m 0.232 ms - -[0m
+[0mGET /app.js [36m304[0m 0.317 ms - -[0m
+[0mGET /devices/272 [36m304[0m 3.678 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.651 ms - -[0m
+[0mGET /app.js [36m304[0m 0.701 ms - -[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+  [+] Ticket #39176: student=19529, asset=10796, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39054: student=19529, asset=10796, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39043: student=19372, asset=009848, part=Screen, issue=Cracked, status=5
+  [+] Ticket #39002: student=19529, asset=10796, part=Screen, issue=Cracked, status=2
+[FreshService Sync] Synced 4 new tickets, skipped 34 existing.
+[0mGET /students [32m200[0m 24.110 ms - 1171324[0m
+[0mGET /styles.css [36m304[0m 0.479 ms - -[0m
+[0mGET /app.js [36m304[0m 0.244 ms - -[0m
+[FreshService Sync] Starting ticket sync...
+[0mGET /tickets [32m200[0m 9.551 ms - 83862[0m
+[0mGET /styles.css [36m304[0m 0.408 ms - -[0m
+[0mGET /app.js [36m304[0m 0.299 ms - -[0m
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[0mGET /students/570 [32m200[0m 2.010 ms - 15734[0m
+[0mGET /styles.css [36m304[0m 0.317 ms - -[0m
+[0mGET /app.js [36m304[0m 0.231 ms - -[0m
+[0mGET /students/579 [32m200[0m 4.164 ms - 20818[0m
+[0mGET /styles.css [36m304[0m 0.348 ms - -[0m
+[0mGET /app.js [36m304[0m 0.196 ms - -[0m
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[0mGET /tickets [36m304[0m 9.403 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.808 ms - -[0m
+[0mGET /app.js [36m304[0m 0.822 ms - -[0m
+[0mGET /students [36m304[0m 16.999 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.275 ms - -[0m
+[0mGET /app.js [36m304[0m 0.471 ms - -[0m
+[0mGET /students/1 [36m304[0m 3.414 ms - -[0m
+[0mGET /styles.css [36m304[0m 0.319 ms - -[0m
+[0mGET /app.js [36m304[0m 0.264 ms - -[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[0mGET /students/1 [32m200[0m 3.213 ms - 25940[0m
+[0mGET /students/1 [32m200[0m 4.619 ms - 25940[0m
+[0mGET /app.js [36m304[0m 0.933 ms - -[0m
+[0mGET /styles.css [32m200[0m 3.029 ms - 45218[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[0mGET /students/1 [32m200[0m 4.457 ms - 25004[0m
+[0mGET /students/1 [32m200[0m 3.969 ms - 25004[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[0mGET /students/1 [32m200[0m 5.854 ms - 25004[0m
+[0mGET /app.js [36m304[0m 0.639 ms - -[0m
+[0mGET /styles.css [32m200[0m 2.532 ms - 45689[0m
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 38 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+  [+] Ticket #39378: student=19518, asset=010355, part=Other (Please be specific), issue=Device Exchange, status=2
+[FreshService Sync] Synced 1 new tickets, skipped 38 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
+[FreshService Sync] Starting ticket sync...
+[FreshService Sync] Found 39 CB-EXCHANGE/CB-REPLACEMENT tickets in last 200
+[FreshService Sync] Synced 0 new tickets, skipped 39 existing.
