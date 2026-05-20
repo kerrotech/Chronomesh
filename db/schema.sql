@@ -48,8 +48,8 @@ CREATE TABLE damage_history (
   student_id      INTEGER REFERENCES students(id),
   ticket_id       TEXT,
   damage_date     TEXT NOT NULL DEFAULT (date('now')),
-  part            TEXT,
-  issue           TEXT,
+  damage_malfunction TEXT,
+  symptom         TEXT,
   description     TEXT,
   asset_tag_raw   TEXT,
   created_at      TEXT NOT NULL DEFAULT (datetime('now'))

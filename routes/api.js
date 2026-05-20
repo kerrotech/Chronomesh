@@ -41,7 +41,7 @@ router.get('/devices/:asset_tag', (req, res) => {
   `).all(device.id);
 
   const damage = db.prepare(`
-    SELECT dh.ticket_id, dh.damage_date, dh.part, dh.issue, dh.description,
+    SELECT dh.ticket_id, dh.damage_date, dh.damage_malfunction, dh.symptom, dh.description,
       s.student_id, s.first_name, s.last_name
     FROM damage_history dh
     LEFT JOIN students s ON dh.student_id = s.id
@@ -87,7 +87,7 @@ router.get('/students/:student_id', (req, res) => {
   `).all(student.id);
 
   const damage = db.prepare(`
-    SELECT dh.ticket_id, dh.damage_date, dh.part, dh.issue, dh.description,
+    SELECT dh.ticket_id, dh.damage_date, dh.damage_malfunction, dh.symptom, dh.description,
       d.asset_tag, dh.asset_tag_raw
     FROM damage_history dh
     LEFT JOIN devices d ON dh.device_id = d.id
@@ -146,7 +146,7 @@ router.post('/tickets', (req, res) => {
   }
 
   db.prepare(`
-    INSERT INTO damage_history (device_id, student_id, ticket_id, damage_date, part, issue, description, asset_tag_raw)
+    INSERT INTO damage_history (device_id, student_id, ticket_id, damage_date, damage_malfunction, symptom, description, asset_tag_raw)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
   `).run(
     devicePk,

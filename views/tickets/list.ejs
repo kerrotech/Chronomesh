@@ -64,7 +64,7 @@
           <tr>
             <td><small><%= formatDate(t.damage_date) %></small></td>
             <td>
-              <a href="https://servicedesk.acitech.org/a/tickets/<%= t.ticket_id %>?current_tab=details" target="_blank" class="ref-chip ticket-chip">#<%= t.ticket_id %></a>
+              <a href="https://servicedesk.acitech.org/a/tickets/<%= t.ticket_id %>?current_tab=details" target="_blank" class="ref-chip ticket-chip"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z"/></svg>&nbsp;#<%= t.ticket_id %></a>
             </td>
             <td>
               <% if (t.sid) { %>
@@ -82,21 +82,20 @@
                 <span style="color:var(--text-muted)">—</span>
               <% } %>
             </td>
-            <td><small><%= t.part || '—' %></small></td>
-            <td><small><%= t.issue || '—' %></small></td>
+            <td><small><%= t.damage_malfunction || '—' %></small></td>
+            <td><small><%= t.symptom || '—' %></small></td>
             <td><small><%= (t.description || '').substring(0, 40) %><% if ((t.description || '').length > 40) { %>...<% } %></small></td>
             <td>
               <%
-                const fsStatusMap = {1: 'Open', 2: 'Pending', 3: 'Pending', 4: 'Resolved', 5: 'Closed'};
+                const fsStatusMap = {1: 'Open', 2: 'Open', 3: 'Pending', 4: 'Closed', 5: 'Closed'};
                 const fsStatus = fsStatusMap[t.freshservice_status] || 'Unknown';
                 const statusClass = {
                   'Open': 'status-ticket-open',
                   'Pending': 'status-ticket-pending',
-                  'Resolved': 'status-ticket-resolved',
                   'Closed': 'status-ticket-resolved'
                 }[fsStatus] || '';
               %>
-              <span class="status-badge <%= statusClass %>" style="font-size: 0.7rem;">
+              <span class="status-ticket <%= statusClass %>" style="font-size: 0.7rem;">
                 <%= fsStatus %>
               </span>
             </td>

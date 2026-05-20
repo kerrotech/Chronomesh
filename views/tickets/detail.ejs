@@ -86,9 +86,9 @@
 
         <div>
           <span class="label">Symptoms</span>
-          <p style="margin: 0; font-size: 0.95rem; <% if (!fsTicket.issue) { %>color: var(--text-muted);<% } %>">
-            <% if (fsTicket.issue) { %>
-              <%= fsTicket.issue %>
+          <p style="margin: 0; font-size: 0.95rem; <% if (!fsTicket.symptom) { %>color: var(--text-muted);<% } %>">
+            <% if (fsTicket.symptom) { %>
+              <%= fsTicket.symptom %>
             <% } else { %>
               <span>—</span>
             <% } %>
@@ -97,9 +97,9 @@
 
         <div>
           <span class="label">Damage/Malfunction</span>
-          <p style="margin: 0; font-size: 0.95rem; <% if (!fsTicket.part) { %>color: var(--text-muted);<% } %>">
-            <% if (fsTicket.part) { %>
-              <%= fsTicket.part %>
+          <p style="margin: 0; font-size: 0.95rem; <% if (!fsTicket.damage_malfunction) { %>color: var(--text-muted);<% } %>">
+            <% if (fsTicket.damage_malfunction) { %>
+              <%= fsTicket.damage_malfunction %>
             <% } else { %>
               <span>—</span>
             <% } %>
@@ -169,12 +169,12 @@
 
         <div>
           <span class="label">Symptoms</span>
-          <p style="margin: 0; font-size: 0.95rem;"><%= chromoRecord.issue || '—' %></p>
+          <p style="margin: 0; font-size: 0.95rem;"><%= chromoRecord.symptom || '—' %></p>
         </div>
 
         <div>
           <span class="label">Damage/Malfunction</span>
-          <p style="margin: 0; font-size: 0.95rem;"><%= chromoRecord.part || '—' %></p>
+          <p style="margin: 0; font-size: 0.95rem;"><%= chromoRecord.damage_malfunction || '—' %></p>
         </div>
 
         <div>
@@ -209,8 +209,8 @@
             <th style="width:6.5rem">Ticket #</th>
             <th style="width:7rem">Date</th>
             <th style="width:7rem">Asset Tag</th>
-            <th style="width:8rem">Issue</th>
-            <th>Part</th>
+            <th style="width:8rem">Symptom</th>
+            <th>Damage/Malfunction</th>
           </tr>
         </thead>
         <tbody>
@@ -225,8 +225,8 @@
             </td>
             <td><small><%= formatDate(d.damage_date) %></small></td>
             <td><small><%= d.asset_tag || '—' %></small></td>
-            <td><small><%= d.issue || '—' %></small></td>
-            <td><small><%= d.part || '—' %></small></td>
+            <td><small><%= d.symptom || '—' %></small></td>
+            <td><small><%= d.damage_malfunction || '—' %></small></td>
           </tr>
           <% }) %>
         </tbody>

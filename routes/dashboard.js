@@ -71,16 +71,16 @@ router.get('/queue', async (req, res) => {
   // If API key is configured, try to check fresh statuses
   if (apiKey) {
     try {
-      // Get unresolved tickets with status 1-3 (Open, Pending, On Hold)
+      // Get active tickets with status 2 or 3 only (Open/Pending)
       const openTickets = db.prepare(`
         SELECT DISTINCT ticket_id FROM damage_history
         WHERE ticket_id IS NOT NULL
           AND resolved = 0
-          AND (freshservice_status = 1 OR freshservice_status = 2 OR freshservice_status = 3)
+          AND (freshservice_status = 2 OR freshservice_status = 3)
       `).all();
 
       validTicketIds = openTickets.map(t => t.ticket_id);
-      console.log(`[Queue] Found ${validTicketIds.length} active tickets (status 1-3) from damage history`);
+      console.log(`[Queue] Found ${validTicketIds.length} active tickets (status 2-3) from damage history`);
     } catch (err) {
       console.error('[Queue] Error filtering by status:', err.message);
     }
@@ -89,12 +89,12 @@ router.get('/queue', async (req, res) => {
   let rows = [];
 
   if (validTicketIds.length > 0) {
-    // Use the ticket IDs with status 2 (Pending) or 3 (On Hold)
+    // Use the ticket IDs with status 2 (Open) or 3 (Pending)
     const placeholders = validTicketIds.map(() => '?').join(',');
     rows = db.prepare(`
       SELECT
         dh.id, dh.ticket_id, dh.damage_date, dh.created_at,
-        dh.part, dh.issue, dh.description, dh.asset_tag_raw, dh.freshservice_status,
+        dh.damage_malfunction, dh.symptom, dh.description, dh.asset_tag_raw, dh.freshservice_status,
         d.asset_tag, d.model, d.id as device_pk, d.status as device_status,
         s.first_name, s.last_name, s.student_id as sid, s.id as student_pk, s.grade
       FROM damage_history dh
@@ -105,17 +105,17 @@ router.get('/queue', async (req, res) => {
       LIMIT 500
     `).all(...validTicketIds);
   } else {
-    // Fallback: use status 1-3 filter even without API key
+    // Fallback: use status 2-3 filter even without API key
     rows = db.prepare(`
       SELECT
         dh.id, dh.ticket_id, dh.damage_date, dh.created_at,
-        dh.part, dh.issue, dh.description, dh.asset_tag_raw, dh.freshservice_status,
+        dh.damage_malfunction, dh.symptom, dh.description, dh.asset_tag_raw, dh.freshservice_status,
         d.asset_tag, d.model, d.id as device_pk, d.status as device_status,
         s.first_name, s.last_name, s.student_id as sid, s.id as student_pk, s.grade
       FROM damage_history dh
       LEFT JOIN devices d ON dh.device_id = d.id
       LEFT JOIN students s ON dh.student_id = s.id
-      WHERE dh.ticket_id IS NOT NULL AND COALESCE(dh.resolved, 0) = 0 AND (dh.freshservice_status = 1 OR dh.freshservice_status = 2 OR dh.freshservice_status = 3)
+      WHERE dh.ticket_id IS NOT NULL AND COALESCE(dh.resolved, 0) = 0 AND (dh.freshservice_status = 2 OR dh.freshservice_status = 3)
       ORDER BY dh.damage_date DESC, dh.id DESC
       LIMIT 500
     `).all();
@@ -154,7 +154,7 @@ router.get('/api/freshservice-statuses', async (req, res) => {
 
   const FRESHSERVICE_DOMAIN = 'https://atlanticcountyinstituteofthelpdesk.freshservice.com';
   const statusMap = {};
-  const statusLabels = { 1: 'Open', 2: 'Pending', 3: 'On Hold', 4: 'Resolved', 5: 'Closed' };
+  const statusLabels = { 1: 'Open', 2: 'Open', 3: 'Pending', 4: 'Closed', 5: 'Closed' };
 
   try {
     // Fetch status for each ticket

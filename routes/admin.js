@@ -68,7 +68,7 @@ router.get('/export-devices', (req, res) => {
   `).all();
 
   const damage = db.prepare(`
-    SELECT dh.ticket_id, dh.damage_date, dh.part, dh.issue, dh.description, dh.asset_tag_raw,
+    SELECT dh.ticket_id, dh.damage_date, dh.damage_malfunction, dh.symptom, dh.description, dh.asset_tag_raw,
       d.asset_tag, s.student_id, s.first_name, s.last_name
     FROM damage_history dh
     LEFT JOIN devices d ON dh.device_id = d.id
@@ -82,7 +82,7 @@ router.get('/export-devices', (req, res) => {
     return s.includes(',') || s.includes('"') || s.includes('\n') ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
 
-  let csv = 'Asset Tag,Serial Number,Model,Status,Current Student ID,Current Student Name,Ticket ID,Damage Date,Part,Issue,Description\n';
+  let csv = 'Asset Tag,Serial Number,Model,Status,Current Student ID,Current Student Name,Ticket ID,Damage Date,Damage/Malfunction,Symptom,Description\n';
 
   // Build a map of damage records by asset_tag
   const damageByDevice = {};
@@ -102,7 +102,7 @@ router.get('/export-devices', (req, res) => {
       for (const r of records) {
         csv += [dev.asset_tag, dev.serial_number, dev.model, dev.status,
           dev.current_student_id || '', dev.current_first ? dev.current_first + ' ' + dev.current_last : '',
-          r.ticket_id || '', r.damage_date || '', r.part || '', r.issue || '', r.description || ''].map(esc).join(',') + '\n';
+          r.ticket_id || '', r.damage_date || '', r.damage_malfunction || '', r.symptom || '', r.description || ''].map(esc).join(',') + '\n';
       }
     }
   }
@@ -133,7 +133,7 @@ router.get('/export-students', (req, res) => {
   `).all();
 
   const damage = db.prepare(`
-    SELECT dh.ticket_id, dh.damage_date, dh.part, dh.issue, dh.description,
+    SELECT dh.ticket_id, dh.damage_date, dh.damage_malfunction, dh.symptom, dh.description,
       d.asset_tag, dh.asset_tag_raw,
       s.student_id
     FROM damage_history dh
@@ -160,7 +160,7 @@ router.get('/export-students', (req, res) => {
     damageBySid[d.student_id].push(d);
   }
 
-  let csv = 'Student ID,First Name,Last Name,Grade,Email,Status,Record Type,Asset Tag,Serial Number,Model,Assigned Date,Returned Date,Assigned By,Ticket ID,Damage Date,Part,Issue,Description\n';
+  let csv = 'Student ID,First Name,Last Name,Grade,Email,Status,Record Type,Asset Tag,Serial Number,Model,Assigned Date,Returned Date,Assigned By,Ticket ID,Damage Date,Damage/Malfunction,Symptom,Description\n';
 
   for (const st of students) {
     const aRecs = assignBySid[st.student_id] || [];
@@ -180,12 +180,49 @@ router.get('/export-students', (req, res) => {
     for (const d of dRecs) {
       csv += [st.student_id, st.first_name, st.last_name, st.grade, st.email, st.status,
         'Damage', d.asset_tag || d.asset_tag_raw || '', '', '', '', '', '',
-        d.ticket_id || '', d.damage_date || '', d.part || '', d.issue || '', d.description || ''].map(esc).join(',') + '\n';
+        d.ticket_id || '', d.damage_date || '', d.damage_malfunction || '', d.symptom || '', d.description || ''].map(esc).join(',') + '\n';
     }
   }
 
   res.setHeader('Content-Type', 'text/csv');
   res.setHeader('Content-Disposition', 'attachment; filename="students_export.csv"');
+  res.send(csv);
+});
+
+// GET /admin/export-damage-history — raw damage_history table as CSV
+router.get('/export-damage-history', (req, res) => {
+  const db = req.app.locals.db;
+  const records = db.prepare(`
+    SELECT id, student_id, device_id, ticket_id, damage_date, damage_malfunction, symptom, description,
+           asset_tag_raw, resolved, freshservice_status
+    FROM damage_history
+    ORDER BY damage_date DESC
+  `).all();
+
+  let csv = 'ID,Student ID,Device ID,Ticket ID,Damage Date,Damage/Malfunction,Symptom,Description,Asset Tag Raw,Resolved,FreshService Status\n';
+  for (const r of records) {
+    const row = [
+      r.id,
+      r.student_id,
+      r.device_id,
+      r.ticket_id,
+      r.damage_date,
+      r.damage_malfunction,
+      r.symptom,
+      r.description,
+      r.asset_tag_raw,
+      r.resolved,
+      r.freshservice_status
+    ].map(v => {
+      if (v === null || v === undefined) return '';
+      const s = String(v);
+      return s.includes(',') || s.includes('"') || s.includes('\n') ? `"${s.replace(/"/g, '""')}"` : s;
+    }).join(',');
+    csv += row + '\n';
+  }
+
+  res.setHeader('Content-Type', 'text/csv');
+  res.setHeader('Content-Disposition', 'attachment; filename="damage_history_export.csv"');
   res.send(csv);
 });
 

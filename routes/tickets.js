@@ -19,7 +19,7 @@ router.get('/', (req, res) => {
         dh.ticket_id LIKE ?
         OR s.student_id LIKE ?
         OR d.asset_tag LIKE ?
-        OR dh.issue LIKE ?
+        OR dh.symptom LIKE ?
       )`);
       const term = `%${search}%`;
       params.push(term, term, term, term);
@@ -35,33 +35,41 @@ router.get('/', (req, res) => {
       ${whereClause}
     `).get(...params).c;
 
+    // Get ALL ticket IDs across entire dataset to detect duplicates globally
+    const allTickets = db.prepare(`
+      SELECT DISTINCT ticket_id FROM damage_history dh
+      LEFT JOIN devices d ON dh.device_id = d.id
+      LEFT JOIN students s ON dh.student_id = s.id
+      ${whereClause}
+    `).all(...params);
+
+    const globalTicketCounts = {};
+    allTickets.forEach(t => {
+      if (t.ticket_id) {
+        globalTicketCounts[t.ticket_id] = (globalTicketCounts[t.ticket_id] || 0) + 1;
+      }
+    });
+
     const totalPages = Math.max(1, Math.ceil(totalCount / perPage));
     const offset = (currentPage - 1) * perPage;
 
     // Fetch tickets from main database
     const tickets = db.prepare(`
       SELECT dh.id, dh.ticket_id, dh.damage_date, dh.created_at,
-        dh.part, dh.issue, dh.description, dh.asset_tag_raw, dh.freshservice_status, dh.resolved,
+        dh.damage_malfunction, dh.symptom, dh.description, dh.asset_tag_raw, dh.freshservice_status, dh.resolved,
         d.asset_tag, d.model, d.id as device_pk,
         s.student_id as sid, s.first_name, s.last_name, s.id as student_pk
       FROM damage_history dh
       LEFT JOIN devices d ON dh.device_id = d.id
       LEFT JOIN students s ON dh.student_id = s.id
       ${whereClause}
-      ORDER BY dh.${sortBy} DESC
+      ORDER BY CAST(dh.ticket_id AS INTEGER) DESC, dh.damage_date DESC
       LIMIT ? OFFSET ?
     `).all(...params, perPage, offset);
 
-    // Detect duplicates by ticket_id
-    const ticketCounts = {};
+    // Mark duplicates using global count
     tickets.forEach(t => {
-      if (t.ticket_id) {
-        ticketCounts[t.ticket_id] = (ticketCounts[t.ticket_id] || 0) + 1;
-      }
-    });
-
-    tickets.forEach(t => {
-      t.isDuplicate = ticketCounts[t.ticket_id] > 1;
+      t.isDuplicate = globalTicketCounts[t.ticket_id] > 1;
     });
 
     res.render('tickets/list', {

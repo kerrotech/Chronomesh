@@ -60,18 +60,18 @@
                   &nbsp;#<%= t.ticket_id %>
                 </a>
                 <%
-                  const statusLabels = { 1: 'Open', 2: 'Pending', 3: 'Pending', 4: 'Resolved', 5: 'Closed' };
+                  const statusLabels = { 1: 'Open', 2: 'Open', 3: 'Pending', 4: 'Closed', 5: 'Closed' };
                   const status = statusLabels[t.freshservice_status] || 'Unknown';
                   let statusClass = 'status-ticket-open';
                   if (status === 'Pending') statusClass = 'status-ticket-pending';
-                  else if (status === 'Resolved' || status === 'Closed') statusClass = 'status-ticket-resolved';
+                  else if (status === 'Closed') statusClass = 'status-ticket-resolved';
                 %>
-                <span class="status-badge status-ticket <%= statusClass %>"><%= status %></span>
+                <span class="status-ticket <%= statusClass %>"><%= status %></span>
               <% } %>
             </div>
-            <% if (t.issue || t.part) { %>
+            <% if (t.symptom || t.damage_malfunction) { %>
             <div class="queue-card-issue">
-              <%= t.issue || '' %><% if (t.issue && t.part) { %> &mdash; <% } %><%= t.part || '' %>
+              <%= t.symptom || '' %><% if (t.symptom && t.damage_malfunction) { %> &mdash; <% } %><%= t.damage_malfunction || '' %>
             </div>
             <% } %>
             <div class="queue-card-footer">
@@ -120,18 +120,18 @@
                 &nbsp;#<%= t.ticket_id %>
               </a>
               <%
-                const statusLabels = { 1: 'Open', 2: 'Pending', 3: 'Pending', 4: 'Resolved', 5: 'Closed' };
+                const statusLabels = { 1: 'Open', 2: 'Open', 3: 'Pending', 4: 'Closed', 5: 'Closed' };
                 const status = statusLabels[t.freshservice_status] || 'Unknown';
                 let statusClass = 'status-ticket-open';
                 if (status === 'Pending') statusClass = 'status-ticket-pending';
-                else if (status === 'Resolved' || status === 'Closed') statusClass = 'status-ticket-resolved';
+                else if (status === 'Closed') statusClass = 'status-ticket-resolved';
               %>
               <span class="status-badge status-ticket <%= statusClass %>"><%= status %></span>
             <% } %>
           </div>
-          <% if (t.issue || t.part) { %>
+          <% if (t.symptom || t.damage_malfunction) { %>
           <div class="queue-card-issue">
-            <%= t.issue || '' %><% if (t.issue && t.part) { %> &mdash; <% } %><%= t.part || '' %>
+            <%= t.symptom || '' %><% if (t.symptom && t.damage_malfunction) { %> &mdash; <% } %><%= t.damage_malfunction || '' %>
           </div>
           <% } %>
           <div class="queue-card-footer">

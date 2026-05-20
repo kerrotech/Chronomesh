@@ -227,6 +227,28 @@
     });
   }
 
+  // ── Nav Dropdown (Workflows) ──
+  document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {
+    const dropdown = toggle.closest('.nav-dropdown');
+    const menu = dropdown.querySelector('.nav-dropdown-menu');
+    if (!menu) return;
+
+    toggle.addEventListener('click', e => {
+      e.stopPropagation();
+      menu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', e => {
+      if (!dropdown.contains(e.target)) {
+        menu.classList.remove('open');
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') menu.classList.remove('open');
+    });
+  });
+
   // ── Copy to Clipboard ──
   window.copyToClipboard = function(text) {
     if (!text) return;

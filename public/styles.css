@@ -127,6 +127,94 @@ nav {
   opacity: 1;
 }
 
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-dropdown-toggle:hover {
+  color: var(--text);
+  background-color: var(--surface-hover);
+}
+
+.nav-dropdown-toggle .nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+
+.nav-dropdown-toggle:hover .nav-icon {
+  opacity: 1;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  min-width: 180px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  z-index: 200;
+  list-style: none;
+  display: none;
+}
+
+.nav-dropdown-menu.open {
+  display: block;
+}
+
+.nav-dropdown-menu li {
+  padding: 0;
+}
+
+.nav-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.1s ease;
+}
+
+.nav-dropdown-menu a:hover {
+  background: rgba(108,140,255,0.1);
+}
+
+.nav-dropdown-menu a .nav-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.nav-dropdown-menu a:hover .nav-icon {
+  opacity: 1;
+}
+
 .nav-right {
   display: flex;
   align-items: center;
@@ -817,11 +905,40 @@ textarea:focus {
 .status-completed { background: rgba(155,155,171,0.15); color: #9b9bab; }
 
 /* ── FreshService Ticket Status Badges ── */
-.status-ticket { display: inline-block; margin-left: 0.5rem; }
-.status-ticket-open { background: rgba(255,97,97,0.15); color: #ff6161; }
-.status-ticket-pending { background: rgba(245,158,11,0.15); color: #f59e0b; }
-.status-ticket-onhold { background: rgba(245,158,11,0.15); color: #f59e0b; }
-.status-ticket-resolved { background: rgba(108,140,255,0.12); color: #849eff; }
+.status-ticket {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border: 1.5px solid;
+  white-space: nowrap;
+  min-width: 60px;
+  text-align: center;
+}
+.status-ticket-open {
+  background: rgba(255,97,97,0.12);
+  color: #ff6161;
+  border-color: #ff6161;
+}
+.status-ticket-pending {
+  background: rgba(245,158,11,0.12);
+  color: #f59e0b;
+  border-color: #f59e0b;
+}
+.status-ticket-onhold {
+  background: rgba(245,158,11,0.12);
+  color: #f59e0b;
+  border-color: #f59e0b;
+}
+.status-ticket-resolved {
+  background: rgba(108,140,255,0.12);
+  color: #6c8cff;
+  border-color: #6c8cff;
+}
 
 /* ── Search Dropdown ── */
 .search-wrap { position: relative; }
@@ -1989,16 +2106,18 @@ tr.clickable-row:hover { background: rgba(108,140,255,0.05); }
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.22rem 0.6rem;
+  padding: 0.35rem 0.8rem;
   border-radius: 6px;
   background: var(--surface-hover);
   border: 1px solid rgba(74, 222, 128, 0.4);
   color: var(--text);
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
   cursor: default;
+  line-height: 1.2;
+  height: 32px;
 }
 
 .student-chip .chip-sid {
@@ -2441,10 +2560,21 @@ a.student-chip:hover {
   border-top: 1px solid var(--border);
 }
 
-.student-info-action-buttons .button {
-
-  text-align: center;
+.student-info-action-buttons .button,
+.student-info-action-buttons a.button {
+  display: flex;
+  align-items: center;
   justify-content: center;
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+}
+
+.student-info-action-buttons form {
+  display: contents;
+}
+
+.student-info-action-buttons form .button {
+  width: 100%;
 }
 
 @media (max-width: 960px) {
@@ -2502,16 +2632,17 @@ a.student-chip:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.18rem 0.5rem;
+  padding: 0.35rem 0.8rem;
   border-radius: 6px;
   background: var(--surface-hover);
   border: 1px solid var(--border);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text);
   white-space: nowrap;
-  line-height: 1.4;
   text-decoration: none;
+  line-height: 1.2;
+  height: 32px;
 }
 
 .ref-chip.damage-ref-link {

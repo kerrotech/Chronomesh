@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      line-height: 1.6;
+      padding: 0;
+    }
+    .document {
+      max-width: 8.5in;
+      margin: 0 auto;
+      padding: 0.75in;
+      background: white;
+      box-shadow: 0 0 0 1px #e0e0e0;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.4in;
+      margin-bottom: 0.3in;
+      border-bottom: 3px solid #1a1a1a;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .header-logo {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #1a1a1a;
+    }
+    .report-type {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 0;
+    }
+    .report-date {
+      font-size: 11px;
+      color: #666;
+      margin-top: 0.1in;
+    }
+    .section {
+      margin-bottom: 0.35in;
+      page-break-inside: avoid;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: #f5f5f5;
+      padding: 0.12in 0.15in;
+      margin-bottom: 0.12in;
+      border-left: 4px solid #1a1a1a;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.2in;
+      margin-bottom: 0.15in;
+      font-size: 11px;
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: 1.2in 1fr;
+      gap: 0.15in;
+    }
+    .info-label {
+      font-weight: 700;
+      color: #333;
+    }
+    .info-value {
+      color: #1a1a1a;
+    }
+    .student-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 0.1in;
+      color: #1a1a1a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+      margin-top: 0.1in;
+    }
+    th {
+      background: #333;
+      color: white;
+      border: 1px solid #333;
+      padding: 0.08in 0.1in;
+      text-align: left;
+      font-weight: 700;
+    }
+    td {
+      border: 1px solid #ddd;
+      padding: 0.08in 0.1in;
+      color: #333;
+    }
+    tr:nth-child(even) {
+      background: #fafafa;
+    }
+    .empty {
+      color: #999;
+      font-style: italic;
+      padding: 0.2in;
+      text-align: center;
+    }
+    .chip {
+      background: #f0f0f0;
+      border: 1px solid #ddd;
+      padding: 0.04in 0.08in;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 0.05in;
+      font-weight: 500;
+    }
+    .footer {
+      margin-top: 0.5in;
+      padding-top: 0.2in;
+      border-top: 1px solid #ddd;
+      font-size: 9px;
+      color: #999;
+      text-align: center;
+    }
+    @media print {
+      body { background: white; }
+      .document { padding: 0; max-width: 100%; box-shadow: none; margin: 0; }
+      a { text-decoration: none; color: #1a1a1a; }
+    }
+  </style>
+</head>
+<body>
+<div class="document">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <svg class="header-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <div class="app-title">Chronomesh</div>
+    </div>
+    <div style="text-align: right;">
+      <h1 class="report-type">Damage Report</h1>
+      <div class="report-date">Generated <%= new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %></div>
+    </div>
+  </div>
+
+  <!-- Student Info Section -->
+  <div class="section">
+    <div class="section-title">Student Information</div>
+    <div class="student-name"><%= student.first_name %> <%= student.last_name %></div>
+    <div class="info-grid">
+      <div class="info-row">
+        <span class="info-label">ID:</span>
+        <span class="info-value"><%= student.student_id %></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Grade:</span>
+        <span class="info-value"><%= student.grade %></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Email:</span>
+        <span class="info-value"><%= student.email %></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Status:</span>
+        <span class="info-value"><%= student.status %></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Current Devices -->
+  <% if (currentDevices.length) { %>
+  <div class="section">
+    <div class="section-title">Current Device<%= currentDevices.length > 1 ? 's' : '' %> Assigned</div>
+    <% currentDevices.forEach(d => { %>
+      <div style="font-size: 11px; margin-bottom: 0.1in; padding: 0.08in; background: #f9f9f9; border-left: 3px solid #6c8cff;">
+        <div style="font-weight: 600; margin-bottom: 0.04in;"><%= d.asset_tag %> — <%= d.model %></div>
+        <div style="color: #666; font-size: 10px;">Serial: <%= d.serial_number %> | Assigned: <%= formatDate(d.assigned_date) %></div>
+      </div>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <!-- Damage History -->
+  <div class="section">
+    <div class="section-title">Damage History (<%= damageHistory.length %> incident<%= damageHistory.length !== 1 ? 's' : '' %>)</div>
+    <% if (damageHistory.length) { %>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 12%;">Date</th>
+            <th style="width: 18%;">Device</th>
+            <th style="width: 25%;">Issue</th>
+            <th style="width: 15%;">Ticket</th>
+            <th style="width: 15%;">Status</th>
+            <th style="width: 15%;">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% damageHistory.forEach(item => { %>
+          <tr>
+            <td><%= formatDate(item.damage_date) %></td>
+            <td>
+              <% if (item.asset_tag) { %>
+                <span class="chip"><%= item.asset_tag %></span><br>
+                <span style="font-size: 9px; color: #999;"><%= item.model || '' %></span>
+              <% } else { %>
+                <span style="color: #999;">—</span>
+              <% } %>
+            </td>
+            <td>
+              <strong><%= item.damage_malfunction || '—' %></strong>
+              <% if (item.symptom) { %><br><span style="font-size: 9px; color: #666;"><%= item.symptom %></span><% } %>
+            </td>
+            <td>
+              <% if (item.ticket_id) { %>
+                <span class="chip">#<%= item.ticket_id %></span>
+              <% } else { %>
+                <span style="color: #999;">—</span>
+              <% } %>
+            </td>
+            <td>
+              <%
+                const statusLabels = {1: 'Open', 2: 'Open', 3: 'Pending', 4: 'Closed', 5: 'Closed'};
+                const statusDisplay = statusLabels[item.freshservice_status] || 'Unknown';
+                const statusColor = statusDisplay === 'Closed' ? '#28a745' : statusDisplay === 'Pending' ? '#ffc107' : '#dc3545';
+              %>
+              <span style="color: <%= statusColor %>; font-weight: 600;"><%= statusDisplay %></span>
+            </td>
+            <td style="font-size: 9px; color: #666;">
+              <% if (item.resolved) { %>Resolved<% } %>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <div class="empty">No damage incidents recorded</div>
+    <% } %>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <strong>Chronomesh</strong> — Chromebook Damage & Device Tracking System | Report generated <%= new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }) %>
+  </div>
+</div>
+
+<script>
+  window.onload = () => { window.print(); };
+</script>
+</body>
+</html>

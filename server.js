@@ -17,6 +17,8 @@ db.pragma('foreign_keys = ON');
 try { db.exec(`ALTER TABLE damage_history ADD COLUMN resolved INTEGER DEFAULT 0`); } catch {}
 try { db.exec(`ALTER TABLE students ADD COLUMN notes TEXT`); } catch {}
 try { db.exec(`ALTER TABLE damage_history ADD COLUMN freshservice_status INTEGER DEFAULT 1`); } catch {}
+try { db.exec(`ALTER TABLE damage_history RENAME COLUMN part TO damage_malfunction`); } catch {}
+try { db.exec(`ALTER TABLE damage_history RENAME COLUMN issue TO symptom`); } catch {}
 
 // Normalize invalid asset tags: asset_tag_raw exists but no device match
 try {
@@ -111,6 +113,11 @@ app.get('/search', (req, res) => {
   res.json({ students, devices });
 });
 
+// Coming soon page
+app.get('/coming-soon', (req, res) => {
+  res.render('coming-soon', { title: 'Coming Soon', activeTab: '' });
+});
+
 // Routes
 app.use('/', require('./routes/dashboard'));
 app.use('/devices', require('./routes/devices'));
@@ -121,6 +128,7 @@ app.use('/admin', require('./routes/admin'));
 app.use('/about', require('./routes/about'));
 app.use('/auth', require('./routes/auth'));
 app.use('/api', require('./routes/api'));
+app.use('/', require('./routes/reports'));
 
 // 404
 app.use((req, res) => {

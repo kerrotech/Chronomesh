@@ -85,6 +85,7 @@
 
         <!-- Action buttons -->
         <div class="student-info-action-buttons">
+          <a href="/devices/<%= device.id %>/damage-report" class="button button-ghost" target="_blank">Get Damage Report</a>
           <button class="button" type="button" data-toggle="assign-panel">Assign</button>
           <% if (currentStudent) { %>
           <form action="/devices/<%= device.id %>/unassign" method="POST" style="display:inline" onsubmit="return confirm('Unassign <%= currentStudent.first_name %> <%= currentStudent.last_name %> from this device?')">
@@ -167,7 +168,7 @@
               <% if (item.type === 'damage') { %>
                 <%
                   const dmgDate = formatDate(item.damage_date);
-                  const displayIssue = item.issue || 'Unknown';
+                  const displayIssue = item.symptom || 'Unknown';
                   const displayIssueFmt = displayIssue === 'Other (Please be specific)' ? 'Other' : displayIssue;
                   // Find previous damage (newer chronologically, earlier in array) or now
                   let nextDamageDate = idx > 0 ? mergedHistory[idx - 1].type === 'damage' ? mergedHistory[idx - 1].damage_date : null : null;
@@ -180,22 +181,24 @@
                     }
                   }
                   const durationStr = nextDamageDate ? formatDuration(item.damage_date, nextDamageDate) : formatDuration(item.damage_date, null);
-                  const fsStatusMap = {1: 'Open', 2: 'Pending', 3: 'Pending', 4: 'Resolved', 5: 'Closed'};
+                  const fsStatusMap = {1: 'Open', 2: 'Open', 3: 'Pending', 4: 'Closed', 5: 'Closed'};
                   const fsStatus = fsStatusMap[item.freshservice_status] || 'Unknown';
                   const fsBadgeClass = {
                     'Open': 'status-ticket-open',
                     'Pending': 'status-ticket-pending',
-                    'Resolved': 'status-ticket-resolved',
                     'Closed': 'status-ticket-resolved'
                   }[fsStatus] || '';
                 %>
                 <div class="history-item history-damage">
                   <div class="history-date-col">
+                    <% const rawIssue = item.symptom || 'Unknown'; %>
+                    <% const isOtherDamage = (item.damage_malfunction || '').trim() === 'Other (Please be specific)'; %>
                     <span class="history-date history-date-emphasis"><%= dmgDate %></span>
-                    <span class="damage-line" style="font-size:0.85rem;color:var(--muted)"><%= durationStr %></span>
-                    <span class="damage-line"><strong>Damage/Malfunction:</strong> <%= item.part || 'Unknown' %></span>
-                    <% if (item.issue) { %>
-                      <span class="damage-line"><strong>Symptoms:</strong> <%= displayIssueFmt %></span>
+                    <span class="damage-line" style="font-size:0.85rem;color:var(--muted)"><strong>Service Time:</strong> <%= durationStr %></span>
+                    <% const displayDamage = isOtherDamage ? 'Other' : (item.damage_malfunction || 'Unknown'); %>
+                    <span class="damage-line"><strong>Damage:</strong> <%= displayDamage %></span>
+                    <% if (item.symptom && !isOtherDamage) { %>
+                      <span class="damage-line"><strong>Symptoms:</strong> <%= rawIssue %></span>
                     <% } %>
                   </div>
                   <div class="history-description-col">
@@ -213,11 +216,15 @@
                       <% } %>
                     </div>
                     <div class="history-status-col history-status-inline">
+                    <%
+                      const statusClass = {
+                        'Open': 'status-ticket-open',
+                        'Pending': 'status-ticket-pending',
+                        'Closed': 'status-ticket-resolved'
+                      }[fsStatus] || '';
+                    %>
                     <% if (item.ticket_id) { %>
-                      <span class="status-badge <%= fsBadgeClass %>"><%= fsStatus %></span>
-                    <% } %>
-                    <% if (item.resolved) { %>
-                      <span class="status-badge status-completed" style="font-size:0.72rem;padding:0.15rem 0.4rem">Resolved</span>
+                      <span class="status-ticket <%= statusClass %>"><%= fsStatus %></span>
                     <% } %>
                     </div>
                   </div>
